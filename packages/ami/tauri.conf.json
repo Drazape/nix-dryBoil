@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schema.tauri.app/config/2",
+	"productName": "Ami",
+	"version": "0.1.0",
+	"identifier": "com.zigamacele.ami",
+	"build": {
+		"beforeBuildCommand": "npm run build && npm run export",
+		"frontendDist": "../out"
+	},
+	"app": {
+		"windows": [
+			{
+				"fullscreen": false,
+				"height": 600,
+				"resizable": false,
+				"title": "Ami",
+				"width": 850
+			}
+		],
+		"security": {
+			"csp": null
+		}
+	},
+	"bundle": {
+		"active": true,
+		"category": "Utility",
+		"copyright": "",
+		"icon": [
+			"icons/32x32.png",
+			"icons/128x128.png",
+			"icons/128x128@2x.png",
+			"icons/icon.icns",
+			"icons/icon.ico"
+		],
+		"longDescription": "AniList desktop client",
+		"shortDescription": "AniList desktop client",
+		"targets": "all"
+	}
+}

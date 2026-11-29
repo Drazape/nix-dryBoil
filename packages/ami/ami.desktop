@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Ami
+Comment=AniList desktop client
+Exec=ami
+Icon=ami
+Terminal=false
+Categories=Network;Utility;
+StartupWMClass=Ami

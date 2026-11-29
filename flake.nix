@@ -54,6 +54,10 @@
 			type="github"; owner="lunananananananana"; repo="AniList-GTK";
 			flake = false;
 		};
+		ami = {
+			type="github"; owner="zigamacele"; repo="ami";
+			flake = false;
+		};
 
 		fish-awabbre = {
 			type="github"; owner="Drazape"; repo="fish-awabbre";
@@ -108,6 +112,7 @@
 						mosaic-wm-gnome-extension = ./packages/mosaic-wm.nix;
 						fish-hashmap = ./packages/fish-hashmap.nix;
 						anilist-gtk = ./packages/anilist-gtk;
+						ami = ./packages/ami;
 						nvidia-470-driver = ./packages/nvidia-470-driver.nix;
 					})
 					# external

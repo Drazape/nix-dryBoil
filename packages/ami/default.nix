@@ -1,0 +1,77 @@
+# Ami is a Tauri v1 application. Tauri v1 links against WebKitGTK 4.0, which
+# Nixpkgs has removed in favour of WebKitGTK 4.1 (libsoup 3).
+# The application itself only uses the Tauri builder and the generated context.
+# As such, it is ported to Tauri v2 here instead of carrying a second, old nixpkgs just for WebKit.
+{ inputs, pkgs, lib, ... }:
+let
+	tauriPatch = ''
+		${lib.meta.getExe' pkgs.coreutils "cp"} -- ${./Cargo.toml} src-tauri/Cargo.toml
+		${lib.meta.getExe' pkgs.coreutils "cp"} -- ${./Cargo.lock} src-tauri/Cargo.lock
+	'';
+in
+pkgs.rustPlatform.buildRustPackage (finalAttrs: {
+	pname = "ami";
+	version = "0.1.0";
+	src = inputs.ami;
+
+	cargoRoot = "src-tauri";
+	buildAndTestSubdir = "src-tauri";
+
+	cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
+		name = "${finalAttrs.pname}-${finalAttrs.version}-cargo-deps";
+		src = finalAttrs.src;
+		cargoRoot = "src-tauri";
+		postPatch = tauriPatch;
+		hash = "sha256-3A68DSh/cqChMjjfwnQZdrprGQxF7hB88/l2Y41/NGw=";
+	};
+
+	npmDeps = pkgs.fetchNpmDeps {
+		inherit (finalAttrs) pname version src;
+		hash = "sha256-dQn4c9EppSz2UvmCTn8+EruR26zXzfB8GonSDrX7uLM=";
+	};
+	npmRoot = ".";
+
+	nativeBuildInputs = with pkgs; [
+		nodejs_22
+		npmHooks.npmConfigHook
+		pkg-config
+		wrapGAppsHook3
+	];
+
+	buildInputs = with pkgs; [
+		glib-networking
+		gtk3
+		libsoup_3
+		openssl
+		webkitgtk_4_1
+	];
+
+	env.NEXT_TELEMETRY_DISABLED = "1";
+
+	postPatch = tauriPatch + ''
+		${lib.meta.getExe' pkgs.coreutils "cp"} -- ${./tauri.conf.json} src-tauri/tauri.conf.json
+	'';
+
+	preBuild = ''
+		npm run build
+		npm run export
+	'';
+
+	installPhase = ''
+		runHook preInstall
+		${lib.getExe' pkgs.coreutils "install"} -Dm755 target/${pkgs.stdenv.hostPlatform.rust.cargoShortTarget}/release/app $out/bin/ami
+		${lib.getExe' pkgs.coreutils "install"} -Dm644 ${./ami.desktop} $out/share/applications/ami.desktop
+		${lib.getExe' pkgs.coreutils "install"} -Dm644 src-tauri/icons/32x32.png $out/share/icons/hicolor/32x32/apps/ami.png
+		${lib.getExe' pkgs.coreutils "install"} -Dm644 src-tauri/icons/128x128.png $out/share/icons/hicolor/128x128/apps/ami.png
+		${lib.getExe' pkgs.coreutils "install"} -Dm644 src-tauri/icons/128x128@2x.png $out/share/icons/hicolor/256x256/apps/ami.png
+		${lib.getExe' pkgs.coreutils "install"} -Dm644 src-tauri/icons/icon.png $out/share/icons/hicolor/512x512/apps/ami.png
+		runHook postInstall
+	'';
+
+	meta = {
+		description = "AniList desktop client";
+		homepage = "https://github.com/zigamacele/ami";
+		mainProgram = "ami";
+		platforms = lib.platforms.linux;
+	};
+})
