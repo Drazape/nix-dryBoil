@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "ami": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1681840874,
+        "narHash": "sha256-Ru4l8OBFIofTcmRNZ07SFGIXFrqogEcb0agcDLCYOmc=",
+        "owner": "zigamacele",
+        "repo": "ami",
+        "rev": "909f4197938ce47344cc20f32ff3bdf643cc0a5c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zigamacele",
+        "repo": "ami",
+        "type": "github"
+      }
+    },
     "anilist-gtk": {
       "flake": false,
       "locked": {
@@ -335,6 +351,7 @@
     },
     "root": {
       "inputs": {
+        "ami": "ami",
         "anilist-gtk": "anilist-gtk",
         "chromaleon": "chromaleon",
         "chromaleon-preload": "chromaleon-preload",
