@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+	<schema id="com.zigamacele.ami" path="/com/zigamacele/ami/">
+		<key name="access-token" type="s">
+			<default>''</default>
+			<summary>AniList OAuth access token</summary>
+			<description>The access token used to authenticate against the AniList GraphQL API.</description>
+		</key>
+	</schema>
+</schemalist>

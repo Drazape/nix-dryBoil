@@ -1,0 +1,323 @@
+# Upstream stores the AniList OAuth access token in a cookie written by its
+# login page. This patch instead reads the token from dconf through the
+# com.zigamacele.ami GSettings schema, loads it once before rendering, and
+# uses it for the GraphQL requests. The logout button clears it again.
+# No user interface is changed.
+#
+# Upstream also names the home page src/pages/Home.tsx while every link points
+# at /home. That only resolves on case-insensitive filesystems, so rename the
+# page to make the desktop client work on Linux.
+diff --git a/src/lib/components/Settings/UpdateUser.tsx b/src/lib/components/Settings/UpdateUser.tsx
+index aa83221..da58921 100644
+--- a/src/lib/components/Settings/UpdateUser.tsx
++++ b/src/lib/components/Settings/UpdateUser.tsx
+@@ -1,14 +1,18 @@
+-import { deleteCookie } from 'cookies-next';
++import { clearAccessToken } from '@/lib/services/credentials';
+ import { useRouter } from 'next/router';
+ 
+ import React from 'react';
+ 
+ export default function UpdateUser() {
+   const router = useRouter();
+-  function logout() {
+-    deleteCookie('access_token');
++  async function logout() {
++    try {
++      await clearAccessToken();
++    } catch (error) {
++      console.error('Failed to clear the AniList token', error);
++    }
+     localStorage.clear();
+-    router.push('/auth');
++    router.push('/login');
+   }
+ 
+   function updateUser() {
+diff --git a/src/lib/graphql/client.ts b/src/lib/graphql/client.ts
+index 366f631..e3b5079 100644
+--- a/src/lib/graphql/client.ts
++++ b/src/lib/graphql/client.ts
+@@ -1,4 +1,4 @@
+-import { getCookie } from 'cookies-next';
++import { getAccessToken } from '@/lib/services/credentials';
+ import {
+   cacheExchange,
+   createClient,
+@@ -10,7 +10,7 @@ export const client = createClient({
+   url: 'https://graphql.anilist.co',
+   exchanges: [dedupExchange, cacheExchange, fetchExchange],
+   fetchOptions: () => {
+-    const token = getCookie('access_token');
++    const token = getAccessToken();
+     return {
+       headers: { authorization: token ? `Bearer ${token}` : '' },
+     };
+diff --git a/src/lib/services/credentials.ts b/src/lib/services/credentials.ts
+new file mode 100644
+index 0000000..cee6ce3
+--- /dev/null
++++ b/src/lib/services/credentials.ts
+@@ -0,0 +1,53 @@
++type TauriInternals = {
++  invoke: <T>(command: string, args?: Record<string, unknown>) => Promise<T>;
++};
++
++let accessToken = '';
++let loading: Promise<void> | null = null;
++
++const tauri = (): TauriInternals | undefined => {
++  if (typeof window === 'undefined') {
++    return undefined;
++  }
++
++  return (window as unknown as { __TAURI_INTERNALS__?: TauriInternals })
++    .__TAURI_INTERNALS__;
++};
++
++/**
++ * Read the AniList access token from dconf through the `get_access_token`
++ * Tauri command. Must be awaited once before the first GraphQL request.
++ */
++export const loadAccessToken = (): Promise<void> => {
++  if (!loading) {
++    loading = (async () => {
++      const internals = tauri();
++
++      if (!internals) {
++        return;
++      }
++
++      try {
++        accessToken = await internals.invoke<string>('get_access_token');
++      } catch (error) {
++        console.error('Failed to read the AniList token from dconf', error);
++        accessToken = '';
++      }
++    })();
++  }
++
++  return loading;
++};
++
++/** The token loaded by {@link loadAccessToken}, available synchronously. */
++export const getAccessToken = (): string => accessToken;
++
++/** Remove the stored token, used by the logout button. */
++export const clearAccessToken = async (): Promise<void> => {
++  accessToken = '';
++
++  const internals = tauri();
++  if (internals) {
++    await internals.invoke('clear_access_token');
++  }
++};
+diff --git a/src/pages/Home.tsx b/src/pages/Home.tsx
+deleted file mode 100644
+index ef36ccf..0000000
+--- a/src/pages/Home.tsx
++++ /dev/null
+@@ -1,63 +0,0 @@
+-import { GetBannerImage } from '@/lib/layouts/GetBannerImage';
+-import AnimeMangaSwitch from '@/lib/components/Home/AnimeMangaSwitch';
+-import InProgress from '@/lib/components/Home/InProgress';
+-import Top100 from '@/lib/components/Home/Top100';
+-import Trending from '@/lib/components/Home/Trending';
+-import Navbar from '@/lib/layouts/Navbar';
+-import { allTimePopular } from '@/lib/graphql/query/allTimePopular';
+-import { inProgress } from '@/lib/graphql/query/inProgress';
+-import { top100 } from '@/lib/graphql/query/top100';
+-import { trendingNow } from '@/lib/graphql/query/trendingNow';
+-import { useEffect, useState } from 'react';
+-
+-export default function Home() {
+-  const [type, setType] = useState('ANIME');
+-  const [hoverBackground, setHoverBackground] = useState('');
+-
+-  useEffect(() => {
+-    const viewerType =
+-      typeof window !== 'undefined'
+-        ? localStorage.getItem('viewerType') || 'ANIME'
+-        : 'ANIME';
+-
+-    setType(viewerType);
+-  }, []);
+-
+-  return (
+-    <div className="flex flex-col mb-5">
+-      <AnimeMangaSwitch type={type} setType={setType} />
+-      <Navbar />
+-      <GetBannerImage hoverBackground={hoverBackground} />
+-      <div className="flex gap-4">
+-        <div className="flex flex-col gap-2">
+-          <Trending
+-            type={type}
+-            query={trendingNow}
+-            perPage={5}
+-            title="TRENDING NOW"
+-            setHoverBackground={setHoverBackground}
+-          />
+-          <Trending
+-            type={type}
+-            query={allTimePopular}
+-            perPage={5}
+-            title="ALL TIME POPULAR"
+-            setHoverBackground={setHoverBackground}
+-          />
+-          <Top100
+-            type={type}
+-            query={top100}
+-            perPage={10}
+-            title={`TOP 100 ${type}`}
+-            setHoverBackground={setHoverBackground}
+-          />
+-        </div>
+-        <InProgress
+-          type={type}
+-          query={inProgress}
+-          setHoverBackground={setHoverBackground}
+-        />
+-      </div>
+-    </div>
+-  );
+-}
+diff --git a/src/pages/_app.tsx b/src/pages/_app.tsx
+index fda34e0..b3b1ea2 100644
+--- a/src/pages/_app.tsx
++++ b/src/pages/_app.tsx
+@@ -1,13 +1,26 @@
+ import { client } from '@/lib/graphql/client';
++import { loadAccessToken } from '@/lib/services/credentials';
+ import '@/styles/globals.css';
+ import { LocalizationProvider } from '@mui/x-date-pickers';
+ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+ import type { AppProps } from 'next/app';
++import { useEffect, useState } from 'react';
+ import { ToastContainer } from 'react-toastify';
+ import 'react-toastify/dist/ReactToastify.css';
+ import { Provider as ProviderURQL } from 'urql';
+ 
+ export default function App({ Component, pageProps }: AppProps) {
++  const [ready, setReady] = useState(false);
++
++  useEffect(() => {
++    loadAccessToken().finally(() => setReady(true));
++  }, []);
++
++  // Wait for the dconf token so the first GraphQL request is authenticated.
++  if (!ready) {
++    return null;
++  }
++
+   return (
+     <LocalizationProvider dateAdapter={AdapterDayjs}>
+       <ProviderURQL value={client}>
+diff --git a/src/pages/home.tsx b/src/pages/home.tsx
+new file mode 100644
+index 0000000..ef36ccf
+--- /dev/null
++++ b/src/pages/home.tsx
+@@ -0,0 +1,63 @@
++import { GetBannerImage } from '@/lib/layouts/GetBannerImage';
++import AnimeMangaSwitch from '@/lib/components/Home/AnimeMangaSwitch';
++import InProgress from '@/lib/components/Home/InProgress';
++import Top100 from '@/lib/components/Home/Top100';
++import Trending from '@/lib/components/Home/Trending';
++import Navbar from '@/lib/layouts/Navbar';
++import { allTimePopular } from '@/lib/graphql/query/allTimePopular';
++import { inProgress } from '@/lib/graphql/query/inProgress';
++import { top100 } from '@/lib/graphql/query/top100';
++import { trendingNow } from '@/lib/graphql/query/trendingNow';
++import { useEffect, useState } from 'react';
++
++export default function Home() {
++  const [type, setType] = useState('ANIME');
++  const [hoverBackground, setHoverBackground] = useState('');
++
++  useEffect(() => {
++    const viewerType =
++      typeof window !== 'undefined'
++        ? localStorage.getItem('viewerType') || 'ANIME'
++        : 'ANIME';
++
++    setType(viewerType);
++  }, []);
++
++  return (
++    <div className="flex flex-col mb-5">
++      <AnimeMangaSwitch type={type} setType={setType} />
++      <Navbar />
++      <GetBannerImage hoverBackground={hoverBackground} />
++      <div className="flex gap-4">
++        <div className="flex flex-col gap-2">
++          <Trending
++            type={type}
++            query={trendingNow}
++            perPage={5}
++            title="TRENDING NOW"
++            setHoverBackground={setHoverBackground}
++          />
++          <Trending
++            type={type}
++            query={allTimePopular}
++            perPage={5}
++            title="ALL TIME POPULAR"
++            setHoverBackground={setHoverBackground}
++          />
++          <Top100
++            type={type}
++            query={top100}
++            perPage={10}
++            title={`TOP 100 ${type}`}
++            setHoverBackground={setHoverBackground}
++          />
++        </div>
++        <InProgress
++          type={type}
++          query={inProgress}
++          setHoverBackground={setHoverBackground}
++        />
++      </div>
++    </div>
++  );
++}
+diff --git a/src/pages/index.tsx b/src/pages/index.tsx
+index c6a1d2d..9378743 100644
+--- a/src/pages/index.tsx
++++ b/src/pages/index.tsx
+@@ -1,5 +1,5 @@
+ import LinearProgress from '@mui/material/LinearProgress';
+-import { getCookie, hasCookie } from 'cookies-next';
++import { getAccessToken } from '@/lib/services/credentials';
+ import { useRouter } from 'next/router';
+ import { useEffect } from 'react';
+ import { gql, useQuery } from 'urql';
+@@ -25,7 +25,7 @@ const getViewer = gql`
+ 
+ export default function Index() {
+   const router = useRouter();
+-  const checkCookies = getCookie('access_token');
++  const accessToken = getAccessToken();
+ 
+   const [result, reexecuteQuery] = useQuery({
+     query: getViewer,
+@@ -38,8 +38,8 @@ export default function Index() {
+   const { data, fetching, error } = result;
+ 
+   useEffect(() => {
+-    if (!checkCookies) router.push('/login');
+-    if (checkCookies && data && !localStorage.getItem('viewerId')) {
++    if (!accessToken) router.push('/login');
++    if (accessToken && data && !localStorage.getItem('viewerId')) {
+       refresh();
+       localStorage.setItem('viewerName', data.Viewer.name);
+       localStorage.setItem('viewerId', data.Viewer.id);
+@@ -54,7 +54,7 @@ export default function Index() {
+         data.Viewer.mediaListOptions.scoreFormat
+       );
+     }
+-    if (checkCookies && data && localStorage.getItem('viewerId')) {
++    if (accessToken && data && localStorage.getItem('viewerId')) {
+       refresh();
+       console.log('VIEWER UPDATED');
+ 

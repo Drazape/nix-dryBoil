@@ -14,6 +14,9 @@ pkgs.rustPlatform.buildRustPackage (finalAttrs: {
 	version = "0.1.0";
 	src = inputs.ami;
 
+	# Read the AniList token from dconf instead of the dead OAuth cookie flow.
+	patches = [ ./revive.patch ];
+
 	cargoRoot = "src-tauri";
 	buildAndTestSubdir = "src-tauri";
 
@@ -22,7 +25,7 @@ pkgs.rustPlatform.buildRustPackage (finalAttrs: {
 		src = finalAttrs.src;
 		cargoRoot = "src-tauri";
 		postPatch = tauriPatch;
-		hash = "sha256-3A68DSh/cqChMjjfwnQZdrprGQxF7hB88/l2Y41/NGw=";
+		hash = "sha256-MDWeoumi72bp4+L7ITwHQIjkpzqWNpe4gDrk55dtLvU=";
 	};
 
 	npmDeps = pkgs.fetchNpmDeps {
@@ -50,6 +53,7 @@ pkgs.rustPlatform.buildRustPackage (finalAttrs: {
 
 	postPatch = tauriPatch + ''
 		${lib.meta.getExe' pkgs.coreutils "cp"} -- ${./tauri.conf.json} src-tauri/tauri.conf.json
+		${lib.meta.getExe' pkgs.coreutils "cp"} -- ${./main.rs} src-tauri/src/main.rs
 	'';
 
 	preBuild = ''
@@ -57,10 +61,16 @@ pkgs.rustPlatform.buildRustPackage (finalAttrs: {
 		npm run export
 	'';
 
+	preFixup = ''
+		${lib.getExe' pkgs.glib.dev "glib-compile-schemas"} \
+			$out/share/gsettings-schemas/$name/glib-2.0/schemas
+	'';
+
 	installPhase = ''
 		runHook preInstall
 		${lib.getExe' pkgs.coreutils "install"} -Dm755 target/${pkgs.stdenv.hostPlatform.rust.cargoShortTarget}/release/app $out/bin/ami
 		${lib.getExe' pkgs.coreutils "install"} -Dm644 ${./ami.desktop} $out/share/applications/ami.desktop
+		${lib.getExe' pkgs.coreutils "install"} -Dm644 ${./com.zigamacele.ami.gschema.xml} $out/share/gsettings-schemas/$name/glib-2.0/schemas/com.zigamacele.ami.gschema.xml
 		${lib.getExe' pkgs.coreutils "install"} -Dm644 src-tauri/icons/32x32.png $out/share/icons/hicolor/32x32/apps/ami.png
 		${lib.getExe' pkgs.coreutils "install"} -Dm644 src-tauri/icons/128x128.png $out/share/icons/hicolor/128x128/apps/ami.png
 		${lib.getExe' pkgs.coreutils "install"} -Dm644 src-tauri/icons/128x128@2x.png $out/share/icons/hicolor/256x256/apps/ami.png
