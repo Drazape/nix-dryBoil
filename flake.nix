@@ -101,7 +101,15 @@
 	outputs = inputs@{ flake-parts, ... }:
 		flake-parts.lib.mkFlake { inherit inputs; } {
 			systems = ["x86_64-linux"];
-			perSystem = { inputs', pkgs, lib, ... }: {
+			perSystem = { system, inputs', pkgs, lib, ... }: {
+				_module.args.pkgs = import inputs.nixpkgs {
+					inherit system;
+					config = {
+						allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) ["nvidia-x11"];
+						nvidia.acceptLicense = true;
+					};
+				};
+
 				packages =
 					# defined
 					(builtins.mapAttrs (name: value: lib.callPackageWith { inherit pkgs lib inputs; } value {}) {

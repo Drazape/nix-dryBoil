@@ -2,7 +2,14 @@
 # `inputs.nvidia-470xx` (haxllo/nvidia-470xx-linux-7.0) carries the kernel-compatibility patch series for the 470 driver up to Linux 7.0. That repository does not ship the
 # 7.2/7.3 fixes yet, so the remainder comes from joanbm/nvidia-470xx-linux-mainline
 # (the same series nixpkgs' `legacy_470` is built from).
-{ config, inputs, ... }: config.boot.kernelPackages.nvidiaPackages.mkDriver {
+{ config ? null, inputs, pkgs, ... }:
+let
+	# When used from a NixOS configuration, build against its kernel.
+	# As a standalone flake package there is no NixOS config, so use the default.
+	kernelPackages =
+		if config != null then config.boot.kernelPackages else pkgs.linuxPackages;
+in
+kernelPackages.nvidiaPackages.mkDriver {
 	version = "470.256.02";
 	sha256_64bit = "sha256-1kUYYt62lbsER/O3zWJo9z6BFowQ4sEFl/8/oBNJsd4=";
 	settingsSha256 = "sha256-kftQ4JB0iSlE8r/Ze/+UMnwLzn0nfQtqYXBj+t6Aguk=";
