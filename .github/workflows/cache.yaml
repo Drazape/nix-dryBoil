@@ -1,12 +1,14 @@
 # REF: https://randymarsh77.github.io/static-nix-cache/docs/getting-started/#quick-start
 # Deviations:
-# updated dependency version tags.
-# build every package instead of the flake's (nonexistent) default package.
+# - updated dependency version tags.
+# - build every package instead of the flake's (nonexistent) default package.
+# - This workflow runs on every push to `alpha`, and is also callable so the Dependabot workflow can deploy the cache for merges it performs with the `GITHUB_TOKEN` (those pushes do not trigger `push` workflows).
 name: Deploy Cache
 
 on:
   push:
-    branches: [main]
+    branches: [alpha]
+  workflow_call:
 
 permissions:
   contents: write
@@ -25,6 +27,10 @@ jobs:
       url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          # When called from a `pull_request` run, `github.ref` is the PR merge ref;
+          # always build the merged `alpha` instead.
+          ref: alpha
       - uses: DeterminateSystems/nix-installer-action@main
 
       - uses: randymarsh77/static-nix-cache/setup@v1
@@ -36,6 +42,7 @@ jobs:
             extra-substituters = https://drazape.github.io/nix-dryBoil
             extra-trusted-public-keys = Drazape-nix-dryBoil-cache-1:ME8V1Dx4XGUOAYIpix2zRYt4w1aqts6/RCCSIBPo268=
         run: |
+          # shellcheck disable=SC2016 # Nix interpolation, not shell.
           nix eval --raw .#packages.x86_64-linux --apply \
             'p: builtins.concatStringsSep " " (builtins.map (n: ".#packages.x86_64-linux.${n}") (builtins.attrNames p))' \
             | xargs nix build

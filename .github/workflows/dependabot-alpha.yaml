@@ -13,7 +13,40 @@ jobs:
     if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'Drazape/nix-dryBoil'
     steps:
       - name: Squash merge Dependabot PRs so they're signed
-        run: gh pr merge --auto --squash -- "$PR_URL"
+        run: |
+          state=$(gh pr view "$PR_URL" --json state --jq .state)
+          if [ "$state" != "MERGED" ]; then
+            gh pr merge --auto --squash -- "$PR_URL"
+          fi
         env:
           PR_URL: ${{github.event.pull_request.html_url}}
           GH_TOKEN: ${{secrets.GITHUB_TOKEN}}
+
+      # Auto-merge is asynchronous: `gh pr merge --auto` returns before the PR is merged.
+      # Wait for `alpha` to actually move so the cache job below builds the merged commit rather than the stale branch head.
+      - name: Wait for the merge to land
+        run: |
+          for _ in $(seq 1 60); do
+            state=$(gh pr view "$PR_URL" --json state --jq .state)
+            case "$state" in
+              MERGED) echo "Merged."; exit 0 ;;
+              CLOSED) echo "::error::PR closed without merging."; exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo "::error::Timed out waiting for the merge."
+          exit 1
+        env:
+          PR_URL: ${{github.event.pull_request.html_url}}
+          GH_TOKEN: ${{secrets.GITHUB_TOKEN}}
+
+  cache:
+    uses: $/.github/workflows/cache.yaml
+    needs: [dependabot]
+    # Dependabot PR runs only see the Dependabot secret store.
+    # As such, `NIX_CACHE_SIGNING_KEY` must exist there (not just in the Actions store).
+    secrets: inherit
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
