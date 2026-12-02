@@ -13,7 +13,7 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
-      time: "11:00" # an hour after fish-awabbre updates
+      time: "10:00" # an hour after fish-awabbre updates
     cooldown:
       default-days: 0
     groups:
