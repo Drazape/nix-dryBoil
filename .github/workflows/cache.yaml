@@ -1,5 +1,7 @@
 # REF: https://randymarsh77.github.io/static-nix-cache/docs/getting-started/#quick-start
-# deviations: updated dependency version tags
+# Deviations:
+# updated dependency version tags.
+# build every package instead of the flake's (nonexistent) default package.
 name: Deploy Cache
 
 on:
@@ -23,8 +25,13 @@ jobs:
 
       - uses: randymarsh77/static-nix-cache/setup@v1
 
-      - name: Build
-        run: nix build
+      - name: Build all packages
+        env:
+          NIX_CONFIG: extra-experimental-features = pipe-operators
+        run: |
+          nix eval --raw .#packages.x86_64-linux --apply \
+            'p: builtins.concatStringsSep " " (builtins.map (n: ".#packages.x86_64-linux.${n}") (builtins.attrNames p))' \
+            | xargs nix build
 
       - uses: randymarsh77/static-nix-cache/deploy@v1
         with:
