@@ -62,3 +62,12 @@ jobs:
 
       - uses: actions/deploy-pages@v5
         id: pages
+
+      # The release tag is created once when the cache release is first made.
+      # As such, it never moves on its own.
+      # Keep it pointing at the commit this cache was published from.
+      # This way, the release shows what is currently cached.
+      - name: Move the cache tag to the published commit
+        run: |
+          git tag -f nix-cache HEAD
+          git push --force origin refs/tags/nix-cache
