@@ -37,6 +37,7 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           signing-key: ${{ secrets.NIX_CACHE_SIGNING_KEY }}
+          upstream-caches: https://cache.nixos.org
           static: ./site
 
       - uses: actions/upload-pages-artifact@v5
