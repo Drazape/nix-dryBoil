@@ -31,7 +31,10 @@ jobs:
 
       - name: Build all packages
         env:
-          NIX_CONFIG: extra-experimental-features = pipe-operators
+          NIX_CONFIG: |
+            extra-experimental-features = pipe-operators
+            extra-substituters = https://drazape.github.io/nix-dryBoil
+            extra-trusted-public-keys = Drazape-nix-dryBoil-cache-1:ME8V1Dx4XGUOAYIpix2zRYt4w1aqts6/RCCSIBPo268=
         run: |
           nix eval --raw .#packages.x86_64-linux --apply \
             'p: builtins.concatStringsSep " " (builtins.map (n: ".#packages.x86_64-linux.${n}") (builtins.attrNames p))' \
