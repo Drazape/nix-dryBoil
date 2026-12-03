@@ -77,11 +77,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796274916,
-        "narHash": "sha256-poi+5wbh56xYKdF96Co9wYtuMGloYZsBpQp5+Vgii1w=",
+        "lastModified": 1796289154,
+        "narHash": "sha256-bXpNXwUyG9tdUdpTxipKT2aXpikExuB83WgoZ+d1lAY=",
         "owner": "Drazape",
         "repo": "fish-awabbre",
-        "rev": "fc3c3f07edc921a26c8843dc5705de88cad112f0",
+        "rev": "52c55fed54696b25d6a17629358206b034fc176c",
         "type": "github"
       },
       "original": {
