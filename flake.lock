@@ -336,11 +336,11 @@
     "nvidia-470xx-upstream-patches": {
       "flake": false,
       "locked": {
-        "lastModified": 1796061138,
-        "narHash": "sha256-qJ2o/FkmJPakTQ853F+gvYjDeEAvlXKOJ6uISTNDong=",
+        "lastModified": 1796246246,
+        "narHash": "sha256-XycETZ1+y84lrTuhCCLtivCNZmBeSJ8aW9njQwDrZ/U=",
         "owner": "joanbm",
         "repo": "nvidia-470xx-linux-mainline",
-        "rev": "8b0a93efd902d6fbd9e11b7d8577ef17355a5fab",
+        "rev": "825e3cfdbf40e38effa2206d9e94c99b18e18866",
         "type": "github"
       },
       "original": {
