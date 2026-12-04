@@ -56,12 +56,17 @@ jobs:
           scan-secrets: true
           static: ./site
 
+      # A re-run of a failed job keeps artifacts from earlier attempts.
+      # Naming the artifact per attempt prevents deploy-pages from finding multiple artifacts named "github-pages" on a retried run.
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./site
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - uses: actions/deploy-pages@v5
         id: pages
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       # The release tag is created once when the cache release is first made.
       # As such, it never moves on its own.
