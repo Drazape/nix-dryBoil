@@ -15,6 +15,11 @@
 			flake = false;
 		};
 
+		paperwm = {
+			type="github"; owner="paperwm"; repo="PaperWM";
+			ref = "develop"; # release is broken
+		};
+
 		chromaleon = {
 			url = "https://github.com/Fabito02/ChromaLeon/releases/latest/download/user-accent-colors@fabito02.shell-extension.zip";
 			flake = false;
