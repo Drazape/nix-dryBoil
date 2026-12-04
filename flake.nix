@@ -135,6 +135,7 @@
 						inherit (inputs'.fish-helpText.packages) fish-helpText;
 						inherit (inputs'.fish-format.packages) fish-format;
 						inherit (inputs'.fish-lock-buffer.packages) fish-lock-buffer;
+						paperwm = inputs'.paperwm.packages.default; # follow develop for release is incompatible
 					};
 			};
 			flake.nixConfig = {
