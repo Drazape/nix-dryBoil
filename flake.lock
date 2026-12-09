@@ -252,7 +252,7 @@
     "gotohp": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-rXiSh9RAm6g1nVgfOrA9EaSG/WTrwq35NH0qoOwlc4A=",
+        "narHash": "sha256-3UzPl7ltossAEEzrXnNcQqPRWZIKPyz4TzpWkyXe4xg=",
         "type": "file",
         "url": "https://github.com/xob0t/gotohp/releases/latest/download/gotohp_amd64.deb"
       },
