@@ -61,6 +61,21 @@
         "type": "github"
       }
     },
+    "crane": {
+      "locked": {
+        "lastModified": 1794962885,
+        "narHash": "sha256-zrweT2tXbcWiJMACOhOr2eYFJKVa6g59ouRaZ3BS5Do=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "95e62def851e9d650f0eab63cb4f59a3306e20bd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "fish-awabbre": {
       "inputs": {
         "fish-format": [
@@ -290,16 +305,59 @@
     "mosaic-wm": {
       "flake": false,
       "locked": {
-        "lastModified": 1796171113,
-        "narHash": "sha256-0yIeDFp6DkzEKHPfYMhMr5bqb54jeqd+iB7vpotqD3E=",
+        "lastModified": 1796815188,
+        "narHash": "sha256-nXWmmYIgumcjiYGM5AuDf3NCp0G/6nkKNsYcryrv4G0=",
         "owner": "CleoMenezesJr",
         "repo": "MosaicWM",
-        "rev": "113e6ff8f0627059781a294c45e1d9eda98e3d10",
+        "rev": "b54b6bab1ef3fc860094dc89f510ac736f9469db",
         "type": "github"
       },
       "original": {
         "owner": "CleoMenezesJr",
         "repo": "MosaicWM",
+        "type": "github"
+      }
+    },
+    "nightcap-android": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796754683,
+        "narHash": "sha256-QcVQmstxefkUdyAOb1Kl1IHwvI95pjn+0IIgh7YRHCQ=",
+        "owner": "CoderDayton",
+        "repo": "nightcap",
+        "rev": "212a805fbe870e9a42a42482dc3093ac62cc9cc5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "CoderDayton",
+        "repo": "nightcap",
+        "type": "github"
+      }
+    },
+    "nightcap-mac": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796812607,
+        "narHash": "sha256-vTJYc64FliqWSoIRfS5AcMcZs0Xav2fA+dJ7MQMAmIs=",
+        "owner": "CoderDayton",
+        "repo": "nightcap-mac",
+        "rev": "99f9b01e396727273b44b66ffa4cb87c0dbf2c37",
+        "type": "github"
+      },
+      "original": {
+        "owner": "CoderDayton",
+        "repo": "nightcap-mac",
         "type": "github"
       }
     },
@@ -436,10 +494,80 @@
         "material-bibata-cursor-Dark": "material-bibata-cursor-Dark",
         "material-bibata-cursor-Light": "material-bibata-cursor-Light",
         "mosaic-wm": "mosaic-wm",
+        "nightcap-android": "nightcap-android",
+        "nightcap-mac": "nightcap-mac",
         "nixpkgs": "nixpkgs",
         "nvidia-470xx": "nvidia-470xx",
         "nvidia-470xx-upstream-patches": "nvidia-470xx-upstream-patches",
-        "paperwm": "paperwm"
+        "paperwm": "paperwm",
+        "stud": "stud"
+      }
+    },
+    "rosemary": {
+      "inputs": {
+        "crane": "crane",
+        "nixpkgs": [
+          "stud",
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1796165202,
+        "narHash": "sha256-D0jivuvNwCzBgEKUREjExQSkrfAeUwTKD/Pa9TYzyec=",
+        "owner": "Studstrap",
+        "repo": "rosemary-stud",
+        "rev": "7af8f9d846c58ac699bf4189c98574dff6d2e9dd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Studstrap",
+        "ref": "stud",
+        "repo": "rosemary-stud",
+        "type": "github"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "stud",
+          "rosemary",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795522582,
+        "narHash": "sha256-2UgrrjTeYt4UMmsjdcUjhxSnCGYOlzMuGuk7dRB5Kq4=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "639e209cc8eecd0c307fd95c8aabc011bf047c41",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "stud": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rosemary": "rosemary"
+      },
+      "locked": {
+        "lastModified": 1796168053,
+        "narHash": "sha256-Hb71QrWmxGX4fIK+TnT61uhvr9tj1Aup+riyf/Uhlsk=",
+        "owner": "CatPieLeaf",
+        "repo": "Stud",
+        "rev": "2c42ce05ca76b71b7a622c8c756c1a9c778c05c9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "CatPieLeaf",
+        "repo": "Stud",
+        "type": "github"
       }
     },
     "systems": {
