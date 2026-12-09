@@ -113,10 +113,6 @@
 			type="github"; owner="CoderDayton"; repo="nightcap-mac";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
-		stud = {
-			type="github"; owner="CatPieLeaf"; repo="Stud";
-			inputs.nixpkgs.follows = "nixpkgs";
-		};
 	};
 
 	outputs = inputs@{ flake-parts, ... }:
@@ -154,7 +150,6 @@
 						paperwm = inputs'.paperwm.packages.default; # follow develop for release is incompatible
 						nightcap-android = inputs'.nightcap-android.packages.default;
 						nightcap-mac = inputs'.nightcap-mac.packages.default;
-						inherit (inputs'.stud.packages) stud;
 					};
 			};
 			flake.nixConfig = {
