@@ -101,6 +101,22 @@
 				flake-parts.follows = "flake-parts";
 			};
 		};
+
+		nightcap-android = {
+			type="github"; owner="CoderDayton"; repo="nightcap";
+			inputs = {
+				nixpkgs.follows = "nixpkgs";
+				flake-parts.follows = "flake-parts";
+			};
+		};
+		nightcap-mac = {
+			type="github"; owner="CoderDayton"; repo="nightcap-mac";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+		stud = {
+			type="github"; owner="CatPieLeaf"; repo="Stud";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
 	};
 
 	outputs = inputs@{ flake-parts, ... }:
@@ -136,6 +152,9 @@
 						inherit (inputs'.fish-format.packages) fish-format;
 						inherit (inputs'.fish-lock-buffer.packages) fish-lock-buffer;
 						paperwm = inputs'.paperwm.packages.default; # follow develop for release is incompatible
+						nightcap-android = inputs'.nightcap-android.packages.default;
+						nightcap-mac = inputs'.nightcap-mac.packages.default;
+						inherit (inputs'.stud.packages) stud;
 					};
 			};
 			flake.nixConfig = {
