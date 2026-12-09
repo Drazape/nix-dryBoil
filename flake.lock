@@ -290,11 +290,11 @@
     "mosaic-wm": {
       "flake": false,
       "locked": {
-        "lastModified": 1796815188,
-        "narHash": "sha256-nXWmmYIgumcjiYGM5AuDf3NCp0G/6nkKNsYcryrv4G0=",
+        "lastModified": 1796817631,
+        "narHash": "sha256-OLMP5JOdwtUXUd4THEIVXaeHvNADdo7PhmKP5RPmN0w=",
         "owner": "CleoMenezesJr",
         "repo": "MosaicWM",
-        "rev": "b54b6bab1ef3fc860094dc89f510ac736f9469db",
+        "rev": "5ad8eec3fb2bc8041945ec5cb897ad6b8f505247",
         "type": "github"
       },
       "original": {
@@ -333,11 +333,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796812607,
-        "narHash": "sha256-vTJYc64FliqWSoIRfS5AcMcZs0Xav2fA+dJ7MQMAmIs=",
+        "lastModified": 1796830281,
+        "narHash": "sha256-NK0QARUF0hokvjm4jJ/9zREBDcwN2diAXrPj6wdz6xw=",
         "owner": "CoderDayton",
         "repo": "nightcap-mac",
-        "rev": "99f9b01e396727273b44b66ffa4cb87c0dbf2c37",
+        "rev": "e0b33b6b64d7e07fbead1cdced2435a93f58f93a",
         "type": "github"
       },
       "original": {
