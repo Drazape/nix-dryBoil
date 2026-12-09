@@ -61,21 +61,6 @@
         "type": "github"
       }
     },
-    "crane": {
-      "locked": {
-        "lastModified": 1794962885,
-        "narHash": "sha256-zrweT2tXbcWiJMACOhOr2eYFJKVa6g59ouRaZ3BS5Do=",
-        "owner": "ipetkov",
-        "repo": "crane",
-        "rev": "95e62def851e9d650f0eab63cb4f59a3306e20bd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ipetkov",
-        "repo": "crane",
-        "type": "github"
-      }
-    },
     "fish-awabbre": {
       "inputs": {
         "fish-format": [
@@ -499,75 +484,7 @@
         "nixpkgs": "nixpkgs",
         "nvidia-470xx": "nvidia-470xx",
         "nvidia-470xx-upstream-patches": "nvidia-470xx-upstream-patches",
-        "paperwm": "paperwm",
-        "stud": "stud"
-      }
-    },
-    "rosemary": {
-      "inputs": {
-        "crane": "crane",
-        "nixpkgs": [
-          "stud",
-          "nixpkgs"
-        ],
-        "rust-overlay": "rust-overlay"
-      },
-      "locked": {
-        "lastModified": 1796165202,
-        "narHash": "sha256-D0jivuvNwCzBgEKUREjExQSkrfAeUwTKD/Pa9TYzyec=",
-        "owner": "Studstrap",
-        "repo": "rosemary-stud",
-        "rev": "7af8f9d846c58ac699bf4189c98574dff6d2e9dd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Studstrap",
-        "ref": "stud",
-        "repo": "rosemary-stud",
-        "type": "github"
-      }
-    },
-    "rust-overlay": {
-      "inputs": {
-        "nixpkgs": [
-          "stud",
-          "rosemary",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795522582,
-        "narHash": "sha256-2UgrrjTeYt4UMmsjdcUjhxSnCGYOlzMuGuk7dRB5Kq4=",
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "rev": "639e209cc8eecd0c307fd95c8aabc011bf047c41",
-        "type": "github"
-      },
-      "original": {
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "stud": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "rosemary": "rosemary"
-      },
-      "locked": {
-        "lastModified": 1796168053,
-        "narHash": "sha256-Hb71QrWmxGX4fIK+TnT61uhvr9tj1Aup+riyf/Uhlsk=",
-        "owner": "CatPieLeaf",
-        "repo": "Stud",
-        "rev": "2c42ce05ca76b71b7a622c8c756c1a9c778c05c9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "CatPieLeaf",
-        "repo": "Stud",
-        "type": "github"
+        "paperwm": "paperwm"
       }
     },
     "systems": {
