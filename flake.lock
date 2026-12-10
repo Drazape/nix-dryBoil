@@ -334,11 +334,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796754683,
-        "narHash": "sha256-QcVQmstxefkUdyAOb1Kl1IHwvI95pjn+0IIgh7YRHCQ=",
+        "lastModified": 1796855219,
+        "narHash": "sha256-1zj0QbyIg5DzJlLOOC9qgGMezNar+MfAFXwAzw4HtK0=",
         "owner": "CoderDayton",
         "repo": "nightcap",
-        "rev": "212a805fbe870e9a42a42482dc3093ac62cc9cc5",
+        "rev": "7a7c3d58bfd3fa9cc95210ee8cd786e3babca4ac",
         "type": "github"
       },
       "original": {
@@ -354,11 +354,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796830281,
-        "narHash": "sha256-NK0QARUF0hokvjm4jJ/9zREBDcwN2diAXrPj6wdz6xw=",
+        "lastModified": 1796891983,
+        "narHash": "sha256-tvYP/a6TX5D+srksM+nmYrgY6jytPCl2GQDOaemRpcA=",
         "owner": "CoderDayton",
         "repo": "nightcap-mac",
-        "rev": "e0b33b6b64d7e07fbead1cdced2435a93f58f93a",
+        "rev": "737d27079ff2adae3665efcde9f0ce48ac680707",
         "type": "github"
       },
       "original": {
@@ -369,11 +369,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796459985,
-        "narHash": "sha256-AZFmkgxVzf8pAhn1IBXYyU2NJbHI5o0zg+6ptEIfHbA=",
+        "lastModified": 1796739320,
+        "narHash": "sha256-rBwpUr767wnbGsb/7X+EfDzkbY//HPduw1gSK2M5jGI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "81aaf405385a4a2b475fa9983647adf5e057f87b",
+        "rev": "9215894a320ddc5c43b6bae70a5aee66b7fe061a",
         "type": "github"
       },
       "original": {
