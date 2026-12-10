@@ -55,6 +55,13 @@
 			url = "https://github.com/AChep/keyguard-app/releases/download/r20261208/Keyguard-3.13.0-linux-x86_64.tar.gz";
 			flake = false;
 		};
+		serein = {
+			type="github"; owner="ViceVerse-cz"; repo="Serein";
+			inputs = {
+				nixpkgs.follows = "nixpkgs";
+				flake-parts.follows = "flake-parts";
+			};
+		};
 
 		fish-hashmap = {
 			type="github"; owner="JoelTowell"; repo="hashmap.fish";
@@ -154,13 +161,14 @@
 						inherit (inputs'.fish-format.packages) fish-format;
 						inherit (inputs'.fish-lock-buffer.packages) fish-lock-buffer;
 
-						paperwm = inputs'.paperwm.packages.default; # follow develop for release is incompatible
-
 						nightcap-android = inputs'.nightcap-android.packages.default;
 						nightcap-mac = inputs'.nightcap-mac.packages.default;
 
 						inherit (inputs'.gotohp.packages) gotohp;
 						inherit (inputs'.gotohp.packages) gotohp-cli;
+
+						paperwm = inputs'.paperwm.packages.default; # follow develop for release is incompatible
+						inherit (inputs'.serein.packages) serein;
 					};
 			};
 			flake.nixConfig = {
