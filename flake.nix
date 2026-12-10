@@ -173,7 +173,7 @@
 			};
 			flake.nixConfig = {
 				extra-experimental-features = ["pipe-operators"];
-				extra-substituters = ["https://drazape.github.io/nix-dryBoil"];
+				extra-substituters = ["https://drazape.github.io/nix-dryBoil?priority=90"];
 				extra-trusted-public-keys = ["Drazape-nix-dryBoil-cache-1:ME8V1Dx4XGUOAYIpix2zRYt4w1aqts6/RCCSIBPo268="];
 			};
 		};
