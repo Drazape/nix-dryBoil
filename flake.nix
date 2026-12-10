@@ -34,8 +34,8 @@
 			flake = false;
 		};
 		gotohp = {
-			url = "https://github.com/xob0t/gotohp/releases/latest/download/gotohp_amd64.deb";
-			flake = false;
+			type="github"; owner="xob0t"; repo="gotohp";
+			inputs.nixpkgs.follows = "nixpkgs";
 		};
 		mosaic-wm = {
 			type="github"; owner="CleoMenezesJr"; repo="MosaicWM";
@@ -133,7 +133,6 @@
 						material-bibata-cursor = ./packages/material-bibata-cursor;
 						chromaleon-gnome-extension = ./packages/ChromaLeon.nix;
 						gnome-improved-media-controls = ./packages/gnome-improved-media-controls.nix;
-						gotohp = ./packages/gotohp.nix;
 						mosaic-wm-gnome-extension = ./packages/mosaic-wm.nix;
 						fish-hashmap = ./packages/fish-hashmap.nix;
 						anilist-gtk = ./packages/anilist-gtk;
@@ -147,9 +146,14 @@
 						inherit (inputs'.fish-helpText.packages) fish-helpText;
 						inherit (inputs'.fish-format.packages) fish-format;
 						inherit (inputs'.fish-lock-buffer.packages) fish-lock-buffer;
+
 						paperwm = inputs'.paperwm.packages.default; # follow develop for release is incompatible
+
 						nightcap-android = inputs'.nightcap-android.packages.default;
 						nightcap-mac = inputs'.nightcap-mac.packages.default;
+
+						inherit (inputs'.gotohp.packages) gotohp;
+						inherit (inputs'.gotohp.packages) gotohp-cli;
 					};
 			};
 			flake.nixConfig = {
