@@ -29,9 +29,7 @@
 		nightcap-android = inputs'.nightcap-android.packages.default;
 		nightcap-mac = inputs'.nightcap-mac.packages.default;
 
-		inherit (inputs'.gotohp.packages) gotohp;
-		inherit (inputs'.gotohp.packages) gotohp-cli;
-
 		paperwm = inputs'.paperwm.packages.default; # follow develop for release is incompatible
+		inherit (inputs'.gotohp.packages) gotohp gotohp-cli;
 		inherit (inputs'.hylki.packages) hylki;
   }
