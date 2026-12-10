@@ -250,15 +250,23 @@
       }
     },
     "gotohp": {
-      "flake": false,
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "narHash": "sha256-3UzPl7ltossAEEzrXnNcQqPRWZIKPyz4TzpWkyXe4xg=",
-        "type": "file",
-        "url": "https://github.com/xob0t/gotohp/releases/latest/download/gotohp_amd64.deb"
+        "lastModified": 1796731846,
+        "narHash": "sha256-KZoS1m68P92ToTQx9H5kckwhBQaDjSbIekRARoAvFik=",
+        "owner": "xob0t",
+        "repo": "gotohp",
+        "rev": "1ca29b157a286f0910b05c5f41c93c156b3340f3",
+        "type": "github"
       },
       "original": {
-        "type": "file",
-        "url": "https://github.com/xob0t/gotohp/releases/latest/download/gotohp_amd64.deb"
+        "owner": "xob0t",
+        "repo": "gotohp",
+        "type": "github"
       }
     },
     "material-bibata-cursor-Dark": {
