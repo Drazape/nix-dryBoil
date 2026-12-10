@@ -50,6 +50,12 @@
 			url = "https://github.com/SakibShahariar/material-bibata-cursor/releases/download/v1.6.0/bibata-material-dark-v1.6.0.tar.gz";
 			flake = false;
 		};
+
+		keyguard = {
+			url = "https://github.com/AChep/keyguard-app/releases/download/r20261208/Keyguard-3.13.0-linux-x86_64.tar.gz";
+			flake = false;
+		};
+
 		fish-hashmap = {
 			type="github"; owner="JoelTowell"; repo="hashmap.fish";
 			flake = false;
@@ -122,7 +128,7 @@
 				_module.args.pkgs = import inputs.nixpkgs {
 					inherit system;
 					config = {
-						allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) ["nvidia-x11"];
+						allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) ["nvidia-x11" "keyguard"];
 						nvidia.acceptLicense = true;
 					};
 				};
@@ -131,6 +137,7 @@
 					# defined
 					(builtins.mapAttrs (name: value: lib.callPackageWith { inherit pkgs lib inputs; } value {}) {
 						material-bibata-cursor = ./packages/material-bibata-cursor;
+						keyguard = ./packages/keyguard.nix;
 						chromaleon-gnome-extension = ./packages/ChromaLeon.nix;
 						gnome-improved-media-controls = ./packages/gnome-improved-media-controls.nix;
 						mosaic-wm-gnome-extension = ./packages/mosaic-wm.nix;
