@@ -142,7 +142,7 @@
 
 				packages =
 					# defined
-					(builtins.mapAttrs (name: value: lib.callPackageWith { inherit pkgs lib inputs; } value {}) {
+					(builtins.mapAttrs (name: value: lib.callPackageWith { inherit pkgs lib inputs inputs'; } value {}) {
 						material-bibata-cursor = ./packages/material-bibata-cursor;
 						keyguard = ./packages/keyguard.nix;
 						chromaleon-gnome-extension = ./packages/ChromaLeon.nix;
@@ -152,6 +152,7 @@
 						anilist-gtk = ./packages/anilist-gtk;
 						ami = ./packages/ami;
 						nvidia-470-driver = ./packages/nvidia-470-driver.nix;
+						serein = ./packages/serein.nix;
 					})
 					# external
 					// {
@@ -168,7 +169,6 @@
 						inherit (inputs'.gotohp.packages) gotohp-cli;
 
 						paperwm = inputs'.paperwm.packages.default; # follow develop for release is incompatible
-						inherit (inputs'.serein.packages) serein;
 					};
 			};
 			flake.nixConfig = {
