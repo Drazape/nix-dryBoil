@@ -33,4 +33,5 @@
 		inherit (inputs'.gotohp.packages) gotohp-cli;
 
 		paperwm = inputs'.paperwm.packages.default; # follow develop for release is incompatible
+		inherit (inputs'.hylki.packages) hylki;
   }

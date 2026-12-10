@@ -62,6 +62,10 @@
 				flake-parts.follows = "flake-parts";
 			};
 		};
+		hylki = {
+			type="github"; owner="clementpoiret"; repo="hylki-flake";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
 
 		fish-hashmap = {
 			type="github"; owner="JoelTowell"; repo="hashmap.fish";
