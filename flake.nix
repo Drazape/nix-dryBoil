@@ -140,36 +140,7 @@
 					};
 				};
 
-				packages =
-					# defined
-					(builtins.mapAttrs (name: value: lib.callPackageWith { inherit pkgs lib inputs inputs'; } value {}) {
-						material-bibata-cursor = ./packages/material-bibata-cursor;
-						keyguard = ./packages/keyguard.nix;
-						chromaleon-gnome-extension = ./packages/ChromaLeon.nix;
-						gnome-improved-media-controls = ./packages/gnome-improved-media-controls.nix;
-						mosaic-wm-gnome-extension = ./packages/mosaic-wm.nix;
-						fish-hashmap = ./packages/fish-hashmap.nix;
-						anilist-gtk = ./packages/anilist-gtk;
-						ami = ./packages/ami;
-						nvidia-470-driver = ./packages/nvidia-470-driver.nix;
-						serein = ./packages/serein.nix;
-					})
-					# external
-					// {
-						inherit (inputs'.fish-awabbre.packages) fish-awabbre;
-						inherit (inputs'.fish-nixenv.packages) fish-nixenv;
-						inherit (inputs'.fish-helpText.packages) fish-helpText;
-						inherit (inputs'.fish-format.packages) fish-format;
-						inherit (inputs'.fish-lock-buffer.packages) fish-lock-buffer;
-
-						nightcap-android = inputs'.nightcap-android.packages.default;
-						nightcap-mac = inputs'.nightcap-mac.packages.default;
-
-						inherit (inputs'.gotohp.packages) gotohp;
-						inherit (inputs'.gotohp.packages) gotohp-cli;
-
-						paperwm = inputs'.paperwm.packages.default; # follow develop for release is incompatible
-					};
+				packages = builtins.import ./packages { inherit pkgs lib inputs inputs'; };
 			};
 			flake.nixConfig = {
 				extra-experimental-features = ["pipe-operators"];
