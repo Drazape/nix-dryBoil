@@ -2,6 +2,8 @@
 # Deviations:
 # - updated dependency version tags.
 # - build every package instead of the flake's (nonexistent) default package.
+# - publish only the built packages' closures, not every new store path, so that
+#   build inputs (crate sources, intermediate Rust artifacts) are not mirrored.
 # - This workflow runs on every push to `alpha`, and is also callable so the Dependabot workflow can deploy the cache for merges it performs with the `GITHUB_TOKEN` (those pushes do not trigger `push` workflows).
 name: Deploy Cache
 
@@ -33,8 +35,6 @@ jobs:
           ref: alpha
       - uses: DeterminateSystems/nix-installer-action@main
 
-      - uses: randymarsh77/static-nix-cache/setup@v1
-
       - name: Build all packages
         env:
           NIX_CONFIG: |
@@ -45,11 +45,14 @@ jobs:
           # shellcheck disable=SC2016 # Nix interpolation, not shell.
           nix eval --raw .#packages.x86_64-linux --apply \
             'p: builtins.concatStringsSep " " (builtins.map (n: ".#packages.x86_64-linux.${n}") (builtins.attrNames p))' \
-            | xargs nix build
+            | xargs nix build --no-link --print-out-paths > "$RUNNER_TEMP/cache-paths.txt"
 
+      # Cache only the built packages and their runtime closures.
+      # Without an explicit paths-file the deploy action instead diffs the store and offers every new path, including the per-crate sources and intermediate build outputs that nixpkgs' importCargoLock produces for Rust packages.
       - uses: randymarsh77/static-nix-cache/deploy@v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          paths-file: ${{ runner.temp }}/cache-paths.txt
           signing-key: ${{ secrets.NIX_CACHE_SIGNING_KEY }}
           upstream-caches: https://cache.nixos.org
           skip-fixed-output: true
