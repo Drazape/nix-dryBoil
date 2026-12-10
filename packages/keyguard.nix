@@ -5,7 +5,7 @@
 	version = "3.13.0";
 	src = inputs.keyguard;
 
-	nativeBuildInputs = [pkgs.autoPatchelfHook];
+	nativeBuildInputs = [pkgs.autoPatchelfHook pkgs.makeWrapper];
 
 	buildInputs = with pkgs; [
 		alsa-lib
@@ -18,6 +18,7 @@
 		libXi
 		libXrender
 		libXtst
+		libxcursor
 		udev
 		wayland
 		zlib
@@ -33,7 +34,12 @@
 		${lib.meta.getExe' pkgs.coreutils "cp"} --archive -- bin lib "$out/opt/keyguard/"
 		${lib.meta.getExe' pkgs.coreutils "cp"} --archive -- share/. "$out/share/"
 
-		${lib.meta.getExe' pkgs.coreutils "ln"} --symbolic -- "$out/opt/keyguard/bin/Keyguard" "$out/bin/keyguard"
+		# libX11 dlopen()s libXcursor.so.1 when AWT creates a cursor. Its
+		# runpath cannot contain libXcursor without a dependency cycle, so
+		# expose it through LD_LIBRARY_PATH or the app falls back to the
+		# unthemed core X cursor font.
+		makeWrapper "$out/opt/keyguard/bin/Keyguard" "$out/bin/keyguard" \
+			--suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath [pkgs.libxcursor]}
 
 		# Match the launcher installed in $out/bin.
 		substituteInPlace "$out/share/applications/com.artemchep.keyguard.desktop" \
