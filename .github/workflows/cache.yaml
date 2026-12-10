@@ -53,9 +53,7 @@ jobs:
           signing-key: ${{ secrets.NIX_CACHE_SIGNING_KEY }}
           upstream-caches: https://cache.nixos.org
           skip-fixed-output: true
-          scan-secrets: true
           static: ./site
-          secret-allow: "nightcap-mac-*-extracted/lib/libgnutls.so.30.43.0"
 
       # A re-run of a failed job keeps artifacts from earlier attempts.
       # Naming the artifact per attempt prevents deploy-pages from finding multiple artifacts named "github-pages" on a retried run.
