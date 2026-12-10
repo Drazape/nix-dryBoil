@@ -311,11 +311,11 @@
     "mosaic-wm": {
       "flake": false,
       "locked": {
-        "lastModified": 1796817631,
-        "narHash": "sha256-OLMP5JOdwtUXUd4THEIVXaeHvNADdo7PhmKP5RPmN0w=",
+        "lastModified": 1796906199,
+        "narHash": "sha256-EMStad3eOScs2eJU8DbNs7ActDyoHMjn+OMI43jh5nQ=",
         "owner": "CleoMenezesJr",
         "repo": "MosaicWM",
-        "rev": "5ad8eec3fb2bc8041945ec5cb897ad6b8f505247",
+        "rev": "daede42f71a84b0bcc0a47783f15cdac816ca41c",
         "type": "github"
       },
       "original": {
