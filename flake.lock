@@ -506,7 +506,31 @@
         "nixpkgs": "nixpkgs",
         "nvidia-470xx": "nvidia-470xx",
         "nvidia-470xx-upstream-patches": "nvidia-470xx-upstream-patches",
-        "paperwm": "paperwm"
+        "paperwm": "paperwm",
+        "serein": "serein"
+      }
+    },
+    "serein": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796874239,
+        "narHash": "sha256-C7kbZbUKWTLl0W84IGLMJ9z4NpKNa2T5cT/vkyDH7Ms=",
+        "owner": "ViceVerse-cz",
+        "repo": "Serein",
+        "rev": "41b857bd197cb3079d63a5b47f620d285cde8907",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ViceVerse-cz",
+        "repo": "Serein",
+        "type": "github"
       }
     },
     "systems": {
