@@ -139,7 +139,7 @@
 				_module.args.pkgs = import inputs.nixpkgs {
 					inherit system;
 					config = {
-						allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) ["nvidia-x11" "keyguard"];
+						allowUnfree = true;
 						nvidia.acceptLicense = true;
 					};
 				};
