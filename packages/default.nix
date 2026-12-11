@@ -1,6 +1,6 @@
 { pkgs, lib, inputs, inputs' }:
   (builtins.mapAttrs
-    (name: value: lib.callPackageWith
+    (_name: value: lib.callPackageWith
       { inherit pkgs lib inputs inputs'; }
       value {}
     )
