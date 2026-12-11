@@ -22,7 +22,7 @@ pkgs.rustPlatform.buildRustPackage (finalAttrs: {
 
 	cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
 		name = "${finalAttrs.pname}-${finalAttrs.version}-cargo-deps";
-		src = finalAttrs.src;
+		inherit (finalAttrs) src;
 		cargoRoot = "src-tauri";
 		postPatch = tauriPatch;
 		hash = "sha256-MDWeoumi72bp4+L7ITwHQIjkpzqWNpe4gDrk55dtLvU=";
