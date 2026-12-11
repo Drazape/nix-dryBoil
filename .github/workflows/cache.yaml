@@ -31,9 +31,12 @@ jobs:
           # When called from a `pull_request` run, `github.ref` is the PR merge ref;
           # always build the merged `alpha` instead.
           ref: alpha
-      - uses: DeterminateSystems/nix-installer-action@main
 
-      - uses: randymarsh77/static-nix-cache/setup@v1
+      - name: install Determinate Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: setup Static Nix Cache
+        uses: randymarsh77/static-nix-cache/setup@v1
 
       - name: Build all packages
         env:
@@ -47,7 +50,8 @@ jobs:
             'p: builtins.concatStringsSep " " (builtins.map (n: ".#packages.x86_64-linux.${n}") (builtins.attrNames p))' \
             | xargs nix build
 
-      - uses: randymarsh77/static-nix-cache/deploy@v1
+      - name: deploy Static Nix Cache
+        uses: randymarsh77/static-nix-cache/deploy@v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           signing-key: ${{ secrets.NIX_CACHE_SIGNING_KEY }}
@@ -57,12 +61,15 @@ jobs:
 
       # A re-run of a failed job keeps artifacts from earlier attempts.
       # Naming the artifact per attempt prevents deploy-pages from finding multiple artifacts named "github-pages" on a retried run.
-      - uses: actions/upload-pages-artifact@v5
+
+      - name: upload static Nix cache pages
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./site
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
-      - uses: actions/deploy-pages@v5
+      - name: deploy static Nix cache pages
+        uses: actions/deploy-pages@v5
         id: pages
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
