@@ -32,6 +32,11 @@ jobs:
           # always build the merged `alpha` instead.
           ref: alpha
 
+      - name: free up space for Nix
+        uses: wimpysworld/nothing-but-nix@main
+        with:
+          hatchet-protocol: carve
+
       - name: install Determinate Nix
         uses: DeterminateSystems/nix-installer-action@main
 
