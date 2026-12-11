@@ -36,6 +36,7 @@ jobs:
         uses: Malix-Labs/GitHub-Action_Nix-Reclaim@v2.0.0
         with:
           summary: true
+          async: true # skip 1.5 min delay by running in parallel
 
       - name: install Determinate Nix
         uses: DeterminateSystems/nix-installer-action@main
