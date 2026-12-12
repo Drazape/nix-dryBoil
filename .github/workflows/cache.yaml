@@ -2,6 +2,7 @@
 # Deviations:
 # - updated dependency version tags.
 # - build every package instead of the flake's (nonexistent) default package.
+# - build only the packages whose output paths are absent from the cache, so an unchanged package is neither downloaded nor offered for upload again.
 # - This workflow runs on every push to `alpha`, and is also callable so the Dependabot workflow can deploy the cache for merges it performs with the `GITHUB_TOKEN` (those pushes do not trigger `push` workflows).
 name: Deploy Cache
 
@@ -74,25 +75,66 @@ jobs:
       - name: install Determinate Nix
         uses: DeterminateSystems/nix-installer-action@main
 
-      - name: setup Static Nix Cache
-        uses: randymarsh77/static-nix-cache/setup@v1
+      - name: Select packages missing from the cache
+        env:
+          CACHE_URL: https://drazape.github.io/nix-dryBoil
+          NIX_CONFIG: |
+            extra-experimental-features = pipe-operators
+        run: |
+          set -euo pipefail
 
-      - name: Build all packages
+          # Resolve every output path without building anything.
+          # A package whose outputs are all present can be skipped before it is downloaded or built.
+          nix eval --raw .#packages.x86_64-linux --apply '
+            p: builtins.concatStringsSep "\n" (builtins.concatLists (builtins.attrValues (
+              builtins.mapAttrs (n: v: map (o: n + " " + builtins.getAttr o v) v.outputs) p
+            )))
+          ' > "$RUNNER_TEMP/outputs.txt"
+
+          # A path is cached when its narinfo is on the published site.
+          # That is the index Nix reads, so a hit is exactly what `nix build` would otherwise download.
+          # A transient failure only means the package is rebuilt.
+          cat > "$RUNNER_TEMP/is-cached" <<'EOF'
+          path=$2
+          hash=${path#/nix/store/}
+          hash=${hash%%-*}
+          if ! curl -fsS -o /dev/null --max-time 30 --retry 2 "$CACHE_URL/$hash.narinfo" 2>/dev/null; then
+            printf '%s\n' "$1"
+          fi
+          EOF
+
+          # xargs feeds one “name path” pair per process;
+          # the helper prints the name when the path is not cached, so several missing outputs of one package collapse into a single name below.
+          xargs -r -P 16 -n 2 bash "$RUNNER_TEMP/is-cached" \
+            < "$RUNNER_TEMP/outputs.txt" > "$RUNNER_TEMP/missing.txt"
+
+          # One name per package, even when several of its outputs are missing.
+          sort -u "$RUNNER_TEMP/missing.txt" | awk 'NF' > "$RUNNER_TEMP/changed.txt"
+          echo "Packages to build: $(awk 'END {print NR}' "$RUNNER_TEMP/changed.txt") (checked $(awk 'END {print NR}' "$RUNNER_TEMP/outputs.txt") output paths)"
+          cat "$RUNNER_TEMP/changed.txt"
+
+      - name: Build packages missing from the cache
         env:
           NIX_CONFIG: |
             extra-experimental-features = pipe-operators
             extra-substituters = https://drazape.github.io/nix-dryBoil?priority=90
             extra-trusted-public-keys = Drazape-nix-dryBoil-cache-1:ME8V1Dx4XGUOAYIpix2zRYt4w1aqts6/RCCSIBPo268=
         run: |
-          # shellcheck disable=SC2016 # Nix interpolation, not shell.
-          nix eval --raw .#packages.x86_64-linux --apply \
-            'p: builtins.concatStringsSep " " (builtins.map (n: ".#packages.x86_64-linux.${n}") (builtins.attrNames p))' \
-            | xargs nix build
+          set -euo pipefail
+          : > "$RUNNER_TEMP/cache-paths.txt"
+          if [ -s "$RUNNER_TEMP/changed.txt" ]; then
+            sed 's|^|.#packages.x86_64-linux.|' "$RUNNER_TEMP/changed.txt" \
+              | xargs nix build --no-link --print-out-paths > "$RUNNER_TEMP/cache-paths.txt"
+          else
+            echo "Every package is already in the cache; nothing to build."
+          fi
 
       - name: deploy Static Nix Cache
         uses: randymarsh77/static-nix-cache/deploy@v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          # Publish exactly the outputs just built (and their closures) instead of diffing the whole store, which would also offer every build input downloaded for them.
+          paths-file: ${{ runner.temp }}/cache-paths.txt
           signing-key: ${{ secrets.NIX_CACHE_SIGNING_KEY }}
           upstream-caches: https://cache.nixos.org
           skip-fixed-output: true
