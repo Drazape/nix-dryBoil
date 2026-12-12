@@ -21,6 +21,9 @@ concurrency:
 
 jobs:
   deadnix:
+    permissions:
+      contents: write
+      pull-requests: write
     name: Remove dead Nix code
     runs-on: ubuntu-latest
     steps:
