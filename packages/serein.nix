@@ -3,7 +3,7 @@
 		buildRustPackage = finalAttrsFunc:
 			pkgs.rustPlatform.buildRustPackage (finalAttrs: (finalAttrsFunc finalAttrs) // {
 				cargoLock = null;
-				cargoHash = "sha256-sF4OXsy4ynzrw3SzcJQDWq+SPU2HoMc2RvsTWHc3Sjg=";
+				cargoHash = "sha256-DJgfO5L0exu9V7Xwi5i7KHbN7zhSHoR4Frv7GhY4LX4=";
 		});
 	};
 }
