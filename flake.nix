@@ -6,6 +6,7 @@
 			type = "github";
 			owner = "hercules-ci";
 			repo = "flake-parts";
+			inputs.nixpkgs-lib.follows = "nixpkgs";
 		};
 		treefmt-nix = {
 			type = "github";
@@ -39,6 +40,7 @@
 			owner = "paperwm";
 			repo = "PaperWM";
 			ref = "develop"; # release is broken
+			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
 		chromaleon = {
