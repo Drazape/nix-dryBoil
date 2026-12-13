@@ -1,0 +1,28 @@
+name: Lint
+
+on:
+  pull_request:
+  push:
+    branches-ignore:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: install Determinate Nix
+        uses: DeterminateSystems/nix-installer-action@v23
+
+      - name: scan with treefmt
+        run: nix formatter run ./
+
+      - name: commit
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: "style(scan): apply treefmt"
