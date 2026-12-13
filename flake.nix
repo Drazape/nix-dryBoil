@@ -136,6 +136,7 @@
 		flake-parts.lib.mkFlake { inherit inputs; } {
 			systems = ["x86_64-linux"];
 			perSystem = { system, inputs', pkgs, lib, ... }: {
+				formatter = pkgs.alejandra;
 				_module.args.pkgs = import inputs.nixpkgs {
 					inherit system;
 					config = {
