@@ -7,6 +7,12 @@
 			owner = "hercules-ci";
 			repo = "flake-parts";
 		};
+		treefmt-nix = {
+			type = "github";
+			owner = "numtide";
+			repo = "treefmt-nix";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
 		nixpkgs = {
 			type = "github";
 			owner = "NixOS";
@@ -182,6 +188,7 @@
 	outputs = inputs @ {flake-parts, ...}:
 		flake-parts.lib.mkFlake {inherit inputs;} {
 			systems = ["x86_64-linux"];
+			imports = [inputs.treefmt-nix.flakeModule];
 			perSystem = {
 				system,
 				inputs',
@@ -189,7 +196,16 @@
 				lib,
 				...
 			}: {
-				formatter = pkgs.alejandra;
+				treefmt.config = {
+					projectRootFile = "flake.nix";
+					programs = {
+						# Nix
+						alejandra.enable = true; # formatting
+						statix.enable = true; # lint
+						deadnix.enable = true; # deadcode
+						flake-edit.enable = true; # autofollow
+					};
+				};
 				_module.args.pkgs =
 					import inputs.nixpkgs {
 						inherit system;
