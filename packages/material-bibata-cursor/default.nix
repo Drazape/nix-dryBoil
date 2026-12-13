@@ -34,35 +34,41 @@
 		"Violet"
 	],
 	theme ? "Light",
-	... }: pkgs.stdenvNoCC.mkDerivation {
-		name = "material-bibata-cursor";
-		src = inputs.${"material-bibata-cursor-"+theme};
+	...
+}:
+pkgs.stdenvNoCC.mkDerivation {
+	name = "material-bibata-cursor";
+	src = inputs.${"material-bibata-cursor-" + theme};
 
-		configurePhase = builtins.concatStringsSep "\n" <| lib.attrsets.mapAttrsToList
-				(formatName: fileNames: ''
-						if ${if builtins.elem formatName formats
-								then "false"
-								else "true"}
-						then ${lib.meta.getExe' pkgs.coreutils "rm"} --recursive --force -- ./Bibata-Material-*-${theme}/{${builtins.concatStringsSep "," fileNames}}
-						fi
-					'')
-				{
-					standard = [ "cursors" "index.theme" ];
-					hypr = [ "hyprcursors" "manifest.hl" ];
-				};
-
-		installPhase = ''
-			install_path=$out/share/icons/
-			${lib.meta.getExe' pkgs.coreutils "mkdir"} --parents -- $install_path
-			for variant in ${builtins.concatStringsSep " " variants}
-				do ${lib.meta.getExe' pkgs.coreutils "cp"} --recursive -- ./Bibata-Material-$variant-${theme}/ $install_path
-			done
-		'';
-
-		meta = {
-			description = "28 Bibata cursor themes, colored using Material Design 3's tonal system";
-			homepage = "https://github.com/SakibShahariar/material-bibata-cursor";
-			license = lib.licenses.gpl3Plus;
-			platforms = lib.platforms.linux;
+	configurePhase =
+		builtins.concatStringsSep "\n"
+		<| lib.attrsets.mapAttrsToList
+		(formatName: fileNames: ''
+        						if ${
+					if builtins.elem formatName formats
+					then "false"
+					else "true"
+				}
+        						then ${lib.meta.getExe' pkgs.coreutils "rm"} --recursive --force -- ./Bibata-Material-*-${theme}/{${builtins.concatStringsSep "," fileNames}}
+        						fi
+      '')
+		{
+			standard = ["cursors" "index.theme"];
+			hypr = ["hyprcursors" "manifest.hl"];
 		};
+
+	installPhase = ''
+    			install_path=$out/share/icons/
+    			${lib.meta.getExe' pkgs.coreutils "mkdir"} --parents -- $install_path
+    			for variant in ${builtins.concatStringsSep " " variants}
+    				do ${lib.meta.getExe' pkgs.coreutils "cp"} --recursive -- ./Bibata-Material-$variant-${theme}/ $install_path
+    			done
+  '';
+
+	meta = {
+		description = "28 Bibata cursor themes, colored using Material Design 3's tonal system";
+		homepage = "https://github.com/SakibShahariar/material-bibata-cursor";
+		license = lib.licenses.gpl3Plus;
+		platforms = lib.platforms.linux;
+	};
 }

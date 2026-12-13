@@ -2,21 +2,36 @@
 	description = "dryBoil mono-repo with practical packages and modules";
 
 	inputs = {
-		flake-parts = { type="github"; owner="hercules-ci"; repo="flake-parts"; };
-		nixpkgs = { type="github"; owner="NixOS"; repo="nixpkgs"; ref="nixpkgs-unstable"; };
+		flake-parts = {
+			type = "github";
+			owner = "hercules-ci";
+			repo = "flake-parts";
+		};
+		nixpkgs = {
+			type = "github";
+			owner = "NixOS";
+			repo = "nixpkgs";
+			ref = "nixpkgs-unstable";
+		};
 
-
-		nvidia-470xx = { # Kepler (470) kernel-compatibility patches
-			type = "github"; owner="haxllo"; repo="nvidia-470xx-linux-7.0";
+		nvidia-470xx = {
+			# Kepler (470) kernel-compatibility patches
+			type = "github";
+			owner = "haxllo";
+			repo = "nvidia-470xx-linux-7.0";
 			flake = false;
 		};
 		nvidia-470xx-upstream-patches = {
-			type="github"; owner="joanbm"; repo="nvidia-470xx-linux-mainline";
+			type = "github";
+			owner = "joanbm";
+			repo = "nvidia-470xx-linux-mainline";
 			flake = false;
 		};
 
 		paperwm = {
-			type="github"; owner="paperwm"; repo="PaperWM";
+			type = "github";
+			owner = "paperwm";
+			repo = "PaperWM";
 			ref = "develop"; # release is broken
 		};
 
@@ -25,20 +40,28 @@
 			flake = false;
 		};
 		chromaleon-preload = {
-			type = "github"; owner="Fabito02"; repo="chromaleon-preload";
+			type = "github";
+			owner = "Fabito02";
+			repo = "chromaleon-preload";
 			flake = false;
 		};
 
 		gnome-improved-media-controls = {
-			type="github"; owner="m-obeid"; repo="gnome-improved-media-controls";
+			type = "github";
+			owner = "m-obeid";
+			repo = "gnome-improved-media-controls";
 			flake = false;
 		};
 		gotohp = {
-			type="github"; owner="xob0t"; repo="gotohp";
+			type = "github";
+			owner = "xob0t";
+			repo = "gotohp";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 		mosaic-wm = {
-			type="github"; owner="CleoMenezesJr"; repo="MosaicWM";
+			type = "github";
+			owner = "CleoMenezesJr";
+			repo = "MosaicWM";
 			flake = false;
 		};
 
@@ -56,33 +79,45 @@
 			flake = false;
 		};
 		serein = {
-			type="github"; owner="ViceVerse-cz"; repo="Serein";
+			type = "github";
+			owner = "ViceVerse-cz";
+			repo = "Serein";
 			inputs = {
 				nixpkgs.follows = "nixpkgs";
 				flake-parts.follows = "flake-parts";
 			};
 		};
 		hylki = {
-			type="github"; owner="clementpoiret"; repo="hylki-flake";
+			type = "github";
+			owner = "clementpoiret";
+			repo = "hylki-flake";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
 		fish-hashmap = {
-			type="github"; owner="JoelTowell"; repo="hashmap.fish";
+			type = "github";
+			owner = "JoelTowell";
+			repo = "hashmap.fish";
 			flake = false;
 		};
 
 		anilist-gtk = {
-			type="github"; owner="lunananananananana"; repo="AniList-GTK";
+			type = "github";
+			owner = "lunananananananana";
+			repo = "AniList-GTK";
 			flake = false;
 		};
 		ami = {
-			type="github"; owner="zigamacele"; repo="ami";
+			type = "github";
+			owner = "zigamacele";
+			repo = "ami";
 			flake = false;
 		};
 
 		fish-awabbre = {
-			type="github"; owner="Drazape"; repo="fish-awabbre";
+			type = "github";
+			owner = "Drazape";
+			repo = "fish-awabbre";
 			inputs = {
 				nixpkgs.follows = "nixpkgs";
 				flake-parts.follows = "flake-parts";
@@ -91,28 +126,36 @@
 			};
 		};
 		fish-nixenv = {
-			type="github"; owner="Drazape"; repo="fish-nixenv";
+			type = "github";
+			owner = "Drazape";
+			repo = "fish-nixenv";
 			inputs = {
 				nixpkgs.follows = "nixpkgs";
 				flake-parts.follows = "flake-parts";
 			};
 		};
 		fish-helpText = {
-			type="github"; owner="Drazape"; repo="fish-helpText";
+			type = "github";
+			owner = "Drazape";
+			repo = "fish-helpText";
 			inputs = {
 				nixpkgs.follows = "nixpkgs";
 				flake-parts.follows = "flake-parts";
 			};
 		};
 		fish-format = {
-			type="github"; owner="Drazape"; repo="fish-format";
+			type = "github";
+			owner = "Drazape";
+			repo = "fish-format";
 			inputs = {
 				nixpkgs.follows = "nixpkgs";
 				flake-parts.follows = "flake-parts";
 			};
 		};
 		fish-lock-buffer = {
-			type="github"; owner="Drazape"; repo="fish-lock-buffer";
+			type = "github";
+			owner = "Drazape";
+			repo = "fish-lock-buffer";
 			inputs = {
 				nixpkgs.follows = "nixpkgs";
 				flake-parts.follows = "flake-parts";
@@ -120,32 +163,43 @@
 		};
 
 		nightcap-android = {
-			type="github"; owner="CoderDayton"; repo="nightcap";
+			type = "github";
+			owner = "CoderDayton";
+			repo = "nightcap";
 			inputs = {
 				nixpkgs.follows = "nixpkgs";
 				flake-parts.follows = "flake-parts";
 			};
 		};
 		nightcap-mac = {
-			type="github"; owner="CoderDayton"; repo="nightcap-mac";
+			type = "github";
+			owner = "CoderDayton";
+			repo = "nightcap-mac";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 	};
 
-	outputs = inputs@{ flake-parts, ... }:
-		flake-parts.lib.mkFlake { inherit inputs; } {
+	outputs = inputs @ {flake-parts, ...}:
+		flake-parts.lib.mkFlake {inherit inputs;} {
 			systems = ["x86_64-linux"];
-			perSystem = { system, inputs', pkgs, lib, ... }: {
+			perSystem = {
+				system,
+				inputs',
+				pkgs,
+				lib,
+				...
+			}: {
 				formatter = pkgs.alejandra;
-				_module.args.pkgs = import inputs.nixpkgs {
-					inherit system;
-					config = {
-						allowUnfree = true;
-						nvidia.acceptLicense = true;
+				_module.args.pkgs =
+					import inputs.nixpkgs {
+						inherit system;
+						config = {
+							allowUnfree = true;
+							nvidia.acceptLicense = true;
+						};
 					};
-				};
 
-				packages = builtins.import ./packages { inherit pkgs lib inputs inputs'; };
+				packages = builtins.import ./packages {inherit pkgs lib inputs inputs';};
 			};
 			flake.nixConfig = {
 				extra-experimental-features = ["pipe-operators"];
