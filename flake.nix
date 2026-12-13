@@ -204,6 +204,8 @@
 						statix.enable = true; # lint
 						deadnix.enable = true; # deadcode
 						flake-edit.enable = true; # autofollow
+						# Rust
+						rustfmt.enable = true;
 					};
 				};
 				_module.args.pkgs =
