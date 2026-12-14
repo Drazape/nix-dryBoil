@@ -131,6 +131,7 @@
 				flake-parts.follows = "flake-parts";
 				fish-helpText.follows = "fish-helpText";
 				fish-format.follows = "fish-format";
+				treefmt-nix.follows = "treefmt-nix";
 			};
 		};
 		fish-nixenv = {
