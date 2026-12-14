@@ -74,14 +74,15 @@
         ],
         "nixpkgs": [
           "nixpkgs"
-        ]
+        ],
+        "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797155569,
-        "narHash": "sha256-RHzDWeOZpnol3kN1OBeviLj7OfETclGCjYWjlXdLMLI=",
+        "lastModified": 1797212091,
+        "narHash": "sha256-Me5nHsXsBmbUpxaUk5BkRPSwH3Iq9MVu+EdsQky64Sg=",
         "owner": "Drazape",
         "repo": "fish-awabbre",
-        "rev": "814fe5febd88f89d320c59d29824959deed77841",
+        "rev": "484891446fb2c7f3f5acef2958a1f0d91bf1473b",
         "type": "github"
       },
       "original": {
@@ -278,11 +279,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797109104,
-        "narHash": "sha256-6lEezh6iy/yc8EDSL99YNb02rce2dgfTxsXiNHlVRgY=",
+        "lastModified": 1797192591,
+        "narHash": "sha256-COf55UiUP3LX1BxRq3fWIfhFNk/jxnQ2M59jfKcNphc=",
         "owner": "clementpoiret",
         "repo": "hylki-flake",
-        "rev": "f757a1efc472232ecca1cdd58252f58f5fa27b51",
+        "rev": "0aca94c3ceb855432737a7d95e48ec1e0ac25f4f",
         "type": "github"
       },
       "original": {
@@ -333,11 +334,11 @@
     "mosaic-wm": {
       "flake": false,
       "locked": {
-        "lastModified": 1797131226,
-        "narHash": "sha256-Xc3RmxLaH5+jggJFjl2vLuOT0z9+hi8etdSZfcjrioY=",
+        "lastModified": 1797195944,
+        "narHash": "sha256-FJ+yd32OtmMHcYeUSKhcuNw84cs2wFt/F0BQp/F1cT8=",
         "owner": "CleoMenezesJr",
         "repo": "MosaicWM",
-        "rev": "a3d9ec25d81eb117f5e95fcee92cc55d55f7379c",
+        "rev": "c018a3d89a13575eb90e366c4855792491752580",
         "type": "github"
       },
       "original": {
@@ -503,7 +504,7 @@
         "nvidia-470xx-upstream-patches": "nvidia-470xx-upstream-patches",
         "paperwm": "paperwm",
         "serein": "serein",
-        "treefmt-nix": "treefmt-nix"
+        "treefmt-nix": "treefmt-nix_2"
       }
     },
     "serein": {
@@ -516,11 +517,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797140616,
-        "narHash": "sha256-q5zSMnGHshFCIYjdhshDTYkUJKjvhAhXDOMgyzPmawA=",
+        "lastModified": 1797182758,
+        "narHash": "sha256-9D1lAkiPLgc23G+uT8SxZvGiIc5geuo2wvJ8oZ2OXaU=",
         "owner": "ViceVerse-cz",
         "repo": "Serein",
-        "rev": "b025b70c626513733b60c23bfddb5053d2189ede",
+        "rev": "563203dace98c93a2b40d7d2c0ad9c847e4c191a",
         "type": "github"
       },
       "original": {
@@ -545,6 +546,27 @@
       }
     },
     "treefmt-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "fish-awabbre",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796678579,
+        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
+        "owner": "numtide",
+        "repo": "treefmt-nix",
+        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "treefmt-nix_2": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
