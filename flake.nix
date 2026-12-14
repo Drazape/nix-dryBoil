@@ -191,12 +191,16 @@
 	outputs = inputs @ {flake-parts, ...}:
 		flake-parts.lib.mkFlake {inherit inputs;} {
 			systems = ["x86_64-linux"];
-			imports = [inputs.treefmt-nix.flakeModule];
+			imports = [
+				inputs.treefmt-nix.flakeModule
+				flake-parts.flakeModules.easyOverlay
+			];
 			perSystem = {
 				system,
 				inputs',
 				pkgs,
 				lib,
+				config,
 				...
 			}: {
 				treefmt.config = {
@@ -224,6 +228,7 @@
 					};
 
 				packages = builtins.import ./packages {inherit pkgs lib inputs inputs';};
+				overlayAttrs = config.packages;
 			};
 			flake.nixConfig = {
 				extra-experimental-features = ["pipe-operators"];
