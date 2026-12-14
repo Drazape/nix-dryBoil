@@ -15,6 +15,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: install Determinate Nix
         uses: DeterminateSystems/nix-installer-action@v23
@@ -26,3 +28,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "style(scan): apply treefmt"
+          branch: ${{ github.head_ref || github.ref_name }}
