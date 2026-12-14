@@ -211,7 +211,7 @@
 							# Rust
 							"rustfmt"
 						]
-						(_formatter: { enable = true; });
+						(_formatter: {enable = true;});
 				};
 				_module.args.pkgs =
 					import inputs.nixpkgs {
