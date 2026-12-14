@@ -200,15 +200,18 @@
 			}: {
 				treefmt.config = {
 					projectRootFile = "flake.nix";
-					programs = {
-						# Nix
-						alejandra.enable = true; # formatting
-						statix.enable = true; # lint
-						deadnix.enable = true; # deadcode
-						flake-edit.enable = true; # autofollow
-						# Rust
-						rustfmt.enable = true;
-					};
+					programs =
+						lib.attrsets.genAttrs
+						[
+							# Nix
+							"alejandra" # formatting
+							"statix" # lint
+							"deadnix" # deadcode
+							"flake-edit" # autofollow
+							# Rust
+							"rustfmt"
+						]
+						(_formatter: { enable = true; });
 				};
 				_module.args.pkgs =
 					import inputs.nixpkgs {
