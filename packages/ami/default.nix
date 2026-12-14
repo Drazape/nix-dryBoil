@@ -9,8 +9,8 @@
 	...
 }: let
 	tauriPatch = ''
-    		${lib.meta.getExe' pkgs.coreutils "cp"} -- ${./Cargo.toml} src-tauri/Cargo.toml
-    		${lib.meta.getExe' pkgs.coreutils "cp"} -- ${./Cargo.lock} src-tauri/Cargo.lock
+    ${lib.meta.getExe' pkgs.coreutils "cp"} -- ${./Cargo.toml} src-tauri/Cargo.toml
+    ${lib.meta.getExe' pkgs.coreutils "cp"} -- ${./Cargo.lock} src-tauri/Cargo.lock
   '';
 in
 	pkgs.rustPlatform.buildRustPackage (finalAttrs: {
@@ -60,30 +60,30 @@ in
 			postPatch =
 				tauriPatch
 				+ ''
-          		${lib.meta.getExe' pkgs.coreutils "cp"} -- ${./tauri.conf.json} src-tauri/tauri.conf.json
-          		${lib.meta.getExe' pkgs.coreutils "cp"} -- ${./main.rs} src-tauri/src/main.rs
+          ${lib.meta.getExe' pkgs.coreutils "cp"} -- ${./tauri.conf.json} src-tauri/tauri.conf.json
+          ${lib.meta.getExe' pkgs.coreutils "cp"} -- ${./main.rs} src-tauri/src/main.rs
         '';
 
 			preBuild = ''
-        		npm run build
-        		npm run export
+        npm run build
+        npm run export
       '';
 
 			preFixup = ''
-        		${lib.getExe' pkgs.glib.dev "glib-compile-schemas"} \
-        			$out/share/gsettings-schemas/$name/glib-2.0/schemas
+        ${lib.getExe' pkgs.glib.dev "glib-compile-schemas"} \
+        	$out/share/gsettings-schemas/$name/glib-2.0/schemas
       '';
 
 			installPhase = ''
-        		runHook preInstall
-        		${lib.getExe' pkgs.coreutils "install"} -Dm755 target/${pkgs.stdenv.hostPlatform.rust.cargoShortTarget}/release/app $out/bin/ami
-        		${lib.getExe' pkgs.coreutils "install"} -Dm644 ${./ami.desktop} $out/share/applications/ami.desktop
-        		${lib.getExe' pkgs.coreutils "install"} -Dm644 ${./com.zigamacele.ami.gschema.xml} $out/share/gsettings-schemas/$name/glib-2.0/schemas/com.zigamacele.ami.gschema.xml
-        		${lib.getExe' pkgs.coreutils "install"} -Dm644 src-tauri/icons/32x32.png $out/share/icons/hicolor/32x32/apps/ami.png
-        		${lib.getExe' pkgs.coreutils "install"} -Dm644 src-tauri/icons/128x128.png $out/share/icons/hicolor/128x128/apps/ami.png
-        		${lib.getExe' pkgs.coreutils "install"} -Dm644 src-tauri/icons/128x128@2x.png $out/share/icons/hicolor/256x256/apps/ami.png
-        		${lib.getExe' pkgs.coreutils "install"} -Dm644 src-tauri/icons/icon.png $out/share/icons/hicolor/512x512/apps/ami.png
-        		runHook postInstall
+        runHook preInstall
+        ${lib.getExe' pkgs.coreutils "install"} -Dm755 target/${pkgs.stdenv.hostPlatform.rust.cargoShortTarget}/release/app $out/bin/ami
+        ${lib.getExe' pkgs.coreutils "install"} -Dm644 ${./ami.desktop} $out/share/applications/ami.desktop
+        ${lib.getExe' pkgs.coreutils "install"} -Dm644 ${./com.zigamacele.ami.gschema.xml} $out/share/gsettings-schemas/$name/glib-2.0/schemas/com.zigamacele.ami.gschema.xml
+        ${lib.getExe' pkgs.coreutils "install"} -Dm644 src-tauri/icons/32x32.png $out/share/icons/hicolor/32x32/apps/ami.png
+        ${lib.getExe' pkgs.coreutils "install"} -Dm644 src-tauri/icons/128x128.png $out/share/icons/hicolor/128x128/apps/ami.png
+        ${lib.getExe' pkgs.coreutils "install"} -Dm644 src-tauri/icons/128x128@2x.png $out/share/icons/hicolor/256x256/apps/ami.png
+        ${lib.getExe' pkgs.coreutils "install"} -Dm644 src-tauri/icons/icon.png $out/share/icons/hicolor/512x512/apps/ami.png
+        runHook postInstall
       '';
 
 			meta = {

@@ -10,13 +10,13 @@ pkgs.stdenvNoCC.mkDerivation {
 	nativeBuildInputs = [pkgs.buildPackages.glib];
 
 	buildPhase = ''
-    		glib-compile-schemas --strict ./schemas/
+    glib-compile-schemas --strict ./schemas/
   '';
 
 	installPhase = ''
-    		install_path=$out/share/gnome-shell/extensions/user-accent-colors@fabito02
-    		${lib.getExe' pkgs.coreutils "mkdir"} --parents -- $install_path
-    		${lib.getExe' pkgs.coreutils "cp"} --recursive --no-target-directory -- ./ $install_path
+    install_path=$out/share/gnome-shell/extensions/user-accent-colors@fabito02
+    ${lib.getExe' pkgs.coreutils "mkdir"} --parents -- $install_path
+    ${lib.getExe' pkgs.coreutils "cp"} --recursive --no-target-directory -- ./ $install_path
   '';
 
 	fixupPhase = let
@@ -29,16 +29,16 @@ pkgs.stdenvNoCC.mkDerivation {
 				buildInputs = [pkgs.buildPackages.glib];
 
 				installPhase = ''
-          				gcc -O3 -fPIC -shared chromaleon-preload.c -o libchromaleon.so $(pkg-config --cflags --libs gio-2.0 glib-2.0) -ldl
-          				${lib.meta.getExe' pkgs.coreutils "mkdir"} --parents -- $out/lib/
-          				${lib.meta.getExe' pkgs.coreutils "mv"} -- ./libchromaleon.so $out/lib/
+          gcc -O3 -fPIC -shared chromaleon-preload.c -o libchromaleon.so $(pkg-config --cflags --libs gio-2.0 glib-2.0) -ldl
+          ${lib.meta.getExe' pkgs.coreutils "mkdir"} --parents -- $out/lib/
+          ${lib.meta.getExe' pkgs.coreutils "mv"} -- ./libchromaleon.so $out/lib/
         '';
 			};
 	in ''
-    			substituteInPlace $install_path/utils/recolorUtils.js \
-    				--replace-warn '/usr/share/icons/' '/run/current-system/sw/share/icons/'
-    			substituteInPlace $install_path/ui/preloadPage.js \
-    				--replace-warn $\{GLib.get_home_dir\(\)}/.local/lib/libchromaleon.so ${chromaleon-preload}/lib/libchromaleon.so
+    substituteInPlace $install_path/utils/recolorUtils.js \
+    	--replace-warn '/usr/share/icons/' '/run/current-system/sw/share/icons/'
+    substituteInPlace $install_path/ui/preloadPage.js \
+    	--replace-warn $\{GLib.get_home_dir\(\)}/.local/lib/libchromaleon.so ${chromaleon-preload}/lib/libchromaleon.so
   '';
 
 	meta = {

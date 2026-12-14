@@ -10,8 +10,8 @@ pkgs.stdenvNoCC.mkDerivation {
 	nativeBuildInputs = [pkgs.buildPackages.glib];
 
 	configurePhase = ''
-    		substituteInPlace ./Makefile \
-    			--replace-fail '$(HOME)/.local' "$out"
+    substituteInPlace ./Makefile \
+    	--replace-fail '$(HOME)/.local' "$out"
   '';
 
 	meta = {

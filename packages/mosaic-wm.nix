@@ -10,13 +10,13 @@ pkgs.stdenvNoCC.mkDerivation {
 	nativeBuildInputs = [pkgs.buildPackages.glib];
 
 	buildPhase = ''
-    		glib-compile-schemas --strict ./extension/schemas/
+    glib-compile-schemas --strict ./extension/schemas/
   '';
 
 	installPhase = ''
-    		install_path=$out/share/gnome-shell/extensions/mosaicwm@cleomenezesjr.github.io/
-    		${lib.getExe' pkgs.coreutils "mkdir"} --parents -- $install_path
-    		${lib.getExe' pkgs.coreutils "cp"} --recursive --no-target-directory -- ./extension/ $install_path
+    install_path=$out/share/gnome-shell/extensions/mosaicwm@cleomenezesjr.github.io/
+    ${lib.getExe' pkgs.coreutils "mkdir"} --parents -- $install_path
+    ${lib.getExe' pkgs.coreutils "cp"} --recursive --no-target-directory -- ./extension/ $install_path
   '';
 
 	meta = {

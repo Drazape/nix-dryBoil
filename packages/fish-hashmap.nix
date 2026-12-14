@@ -9,9 +9,9 @@ pkgs.stdenvNoCC.mkDerivation {
 	src = inputs.fish-hashmap;
 
 	installPhase = ''
-    		for component in functions completions
-    		do ${lib.meta.getExe' pkgs.coreutils "install"} -D --mode=644 -- ./$component/hmap.fish $out/share/fish/vendor_"$component".d/hmap.fish
-    		done
+    for component in functions completions
+    do ${lib.meta.getExe' pkgs.coreutils "install"} -D --mode=644 -- ./$component/hmap.fish $out/share/fish/vendor_"$component".d/hmap.fish
+    done
   '';
 
 	meta = {

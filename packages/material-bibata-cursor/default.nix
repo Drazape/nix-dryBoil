@@ -44,13 +44,13 @@ pkgs.stdenvNoCC.mkDerivation {
 		builtins.concatStringsSep "\n"
 		<| lib.attrsets.mapAttrsToList
 		(formatName: fileNames: ''
-        						if ${
+        if ${
 					if builtins.elem formatName formats
 					then "false"
 					else "true"
 				}
-        						then ${lib.meta.getExe' pkgs.coreutils "rm"} --recursive --force -- ./Bibata-Material-*-${theme}/{${builtins.concatStringsSep "," fileNames}}
-        						fi
+        then ${lib.meta.getExe' pkgs.coreutils "rm"} --recursive --force -- ./Bibata-Material-*-${theme}/{${builtins.concatStringsSep "," fileNames}}
+        fi
       '')
 		{
 			standard = ["cursors" "index.theme"];
@@ -58,11 +58,11 @@ pkgs.stdenvNoCC.mkDerivation {
 		};
 
 	installPhase = ''
-    			install_path=$out/share/icons/
-    			${lib.meta.getExe' pkgs.coreutils "mkdir"} --parents -- $install_path
-    			for variant in ${builtins.concatStringsSep " " variants}
-    				do ${lib.meta.getExe' pkgs.coreutils "cp"} --recursive -- ./Bibata-Material-$variant-${theme}/ $install_path
-    			done
+    install_path=$out/share/icons/
+    ${lib.meta.getExe' pkgs.coreutils "mkdir"} --parents -- $install_path
+    for variant in ${builtins.concatStringsSep " " variants}
+    	do ${lib.meta.getExe' pkgs.coreutils "cp"} --recursive -- ./Bibata-Material-$variant-${theme}/ $install_path
+    done
   '';
 
 	meta = {

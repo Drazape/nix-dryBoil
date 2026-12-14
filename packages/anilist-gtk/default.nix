@@ -14,10 +14,10 @@ pkgs.stdenv.mkDerivation {
 	patches = [./revive.patch];
 
 	postPatch = ''
-    		# Cache updates are handled by the Nix build; the script also relies on
-    		# /usr/bin/env, which is unavailable in the build sandbox.
-    		substituteInPlace meson.build \
-    			--replace-fail "meson.add_install_script('build-aux/meson/postinstall.py')" ""
+    # Cache updates are handled by the Nix build; the script also relies on
+    # /usr/bin/env, which is unavailable in the build sandbox.
+    substituteInPlace meson.build \
+    	--replace-fail "meson.add_install_script('build-aux/meson/postinstall.py')" ""
   '';
 
 	nativeBuildInputs = with pkgs; [
@@ -30,8 +30,8 @@ pkgs.stdenv.mkDerivation {
 	];
 
 	preFixup = ''
-    		${lib.getExe' pkgs.glib.dev "glib-compile-schemas"} \
-    			$out/share/gsettings-schemas/$name/glib-2.0/schemas
+    ${lib.getExe' pkgs.glib.dev "glib-compile-schemas"} \
+    	$out/share/gsettings-schemas/$name/glib-2.0/schemas
   '';
 
 	buildInputs = with pkgs; [
