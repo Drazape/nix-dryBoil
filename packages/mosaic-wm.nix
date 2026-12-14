@@ -15,8 +15,8 @@ pkgs.stdenvNoCC.mkDerivation {
 
 	installPhase = ''
     install_path=$out/share/gnome-shell/extensions/mosaicwm@cleomenezesjr.github.io/
-    ${lib.getExe' pkgs.coreutils "mkdir"} --parents -- $install_path
-    ${lib.getExe' pkgs.coreutils "cp"} --recursive --no-target-directory -- ./extension/ $install_path
+    ${lib.getExe' pkgs.uutils-coreutils-noprefix "mkdir"} --parents -- $install_path
+    ${lib.getExe' pkgs.uutils-coreutils-noprefix "cp"} --recursive --no-target-directory -- ./extension/ $install_path
   '';
 
 	meta = {

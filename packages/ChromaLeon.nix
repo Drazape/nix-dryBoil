@@ -15,8 +15,8 @@ pkgs.stdenvNoCC.mkDerivation {
 
 	installPhase = ''
     install_path=$out/share/gnome-shell/extensions/user-accent-colors@fabito02
-    ${lib.getExe' pkgs.coreutils "mkdir"} --parents -- $install_path
-    ${lib.getExe' pkgs.coreutils "cp"} --recursive --no-target-directory -- ./ $install_path
+    ${lib.getExe' pkgs.uutils-coreutils-noprefix "mkdir"} --parents -- $install_path
+    ${lib.getExe' pkgs.uutils-coreutils-noprefix "cp"} --recursive --no-target-directory -- ./ $install_path
   '';
 
 	fixupPhase = let
@@ -30,8 +30,8 @@ pkgs.stdenvNoCC.mkDerivation {
 
 				installPhase = ''
           gcc -O3 -fPIC -shared chromaleon-preload.c -o libchromaleon.so $(pkg-config --cflags --libs gio-2.0 glib-2.0) -ldl
-          ${lib.meta.getExe' pkgs.coreutils "mkdir"} --parents -- $out/lib/
-          ${lib.meta.getExe' pkgs.coreutils "mv"} -- ./libchromaleon.so $out/lib/
+          ${lib.meta.getExe' pkgs.uutils-coreutils-noprefix "mkdir"} --parents -- $out/lib/
+          ${lib.meta.getExe' pkgs.uutils-coreutils-noprefix "mv"} -- ./libchromaleon.so $out/lib/
         '';
 			};
 	in ''

@@ -49,7 +49,7 @@ pkgs.stdenvNoCC.mkDerivation {
 					then "false"
 					else "true"
 				}
-        then ${lib.meta.getExe' pkgs.coreutils "rm"} --recursive --force -- ./Bibata-Material-*-${theme}/{${builtins.concatStringsSep "," fileNames}}
+        then ${lib.meta.getExe' pkgs.uutils-coreutils-noprefix "rm"} --recursive --force -- ./Bibata-Material-*-${theme}/{${builtins.concatStringsSep "," fileNames}}
         fi
       '')
 		{
@@ -59,9 +59,9 @@ pkgs.stdenvNoCC.mkDerivation {
 
 	installPhase = ''
     install_path=$out/share/icons/
-    ${lib.meta.getExe' pkgs.coreutils "mkdir"} --parents -- $install_path
+    ${lib.meta.getExe' pkgs.uutils-coreutils-noprefix "mkdir"} --parents -- $install_path
     for variant in ${builtins.concatStringsSep " " variants}
-    	do ${lib.meta.getExe' pkgs.coreutils "cp"} --recursive -- ./Bibata-Material-$variant-${theme}/ $install_path
+    	do ${lib.meta.getExe' pkgs.uutils-coreutils-noprefix "cp"} --recursive -- ./Bibata-Material-$variant-${theme}/ $install_path
     done
   '';
 

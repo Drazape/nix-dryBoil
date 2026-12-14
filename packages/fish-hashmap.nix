@@ -10,7 +10,7 @@ pkgs.stdenvNoCC.mkDerivation {
 
 	installPhase = ''
     for component in functions completions
-    do ${lib.meta.getExe' pkgs.coreutils "install"} -D --mode=644 -- ./$component/hmap.fish $out/share/fish/vendor_"$component".d/hmap.fish
+    do ${lib.meta.getExe' pkgs.uutils-coreutils-noprefix "install"} -D --mode=644 -- ./$component/hmap.fish $out/share/fish/vendor_"$component".d/hmap.fish
     done
   '';
 

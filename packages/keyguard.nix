@@ -36,9 +36,9 @@ pkgs.stdenvNoCC.mkDerivation {
     runHook preInstall
 
     # Keep the jpackage layout intact because the launcher resolves the application, runtime, and libapplauncher.so relative to itself.
-    ${lib.meta.getExe' pkgs.coreutils "mkdir"} --parents -- "$out/opt/keyguard" "$out/bin" "$out/share"
-    ${lib.meta.getExe' pkgs.coreutils "cp"} --archive -- bin lib "$out/opt/keyguard/"
-    ${lib.meta.getExe' pkgs.coreutils "cp"} --archive -- share/. "$out/share/"
+    ${lib.meta.getExe' pkgs.uutils-coreutils-noprefix "mkdir"} --parents -- "$out/opt/keyguard" "$out/bin" "$out/share"
+    ${lib.meta.getExe' pkgs.uutils-coreutils-noprefix "cp"} --archive -- bin lib "$out/opt/keyguard/"
+    ${lib.meta.getExe' pkgs.uutils-coreutils-noprefix "cp"} --archive -- share/. "$out/share/"
 
     # libX11 dlopen()s libXcursor.so.1 when AWT creates a cursor. Its
     # runpath cannot contain libXcursor without a dependency cycle, so
