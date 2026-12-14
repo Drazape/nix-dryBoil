@@ -228,7 +228,7 @@
 					};
 
 				packages = builtins.import ./packages {inherit pkgs lib inputs inputs';};
-				overlayAttrs = config.packages;
+				overlayAttrs.dryboil = config.packages;
 			};
 			flake.nixConfig = {
 				extra-experimental-features = ["pipe-operators"];
