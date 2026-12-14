@@ -18,7 +18,7 @@
 			type = "github";
 			owner = "NixOS";
 			repo = "nixpkgs";
-			ref = "nixpkgs-unstable";
+			ref = "nixos-unstable";
 		};
 
 		nvidia-470xx = {
