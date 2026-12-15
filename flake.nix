@@ -218,14 +218,13 @@
 						]
 						(_formatter: {enable = true;});
 				};
-				_module.args.pkgs =
-					import inputs.nixpkgs {
-						inherit system;
-						config = {
-							allowUnfree = true;
-							nvidia.acceptLicense = true;
-						};
+				_module.args.pkgs = import inputs.nixpkgs {
+					inherit system;
+					config = {
+						allowUnfree = true;
+						nvidia.acceptLicense = true;
 					};
+				};
 
 				packages = builtins.import ./packages {inherit pkgs lib inputs inputs';};
 				overlayAttrs.dryboil = config.packages;
