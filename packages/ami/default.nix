@@ -24,20 +24,18 @@ in
 			cargoRoot = "src-tauri";
 			buildAndTestSubdir = "src-tauri";
 
-			cargoDeps =
-				pkgs.rustPlatform.fetchCargoVendor {
-					name = "${finalAttrs.pname}-${finalAttrs.version}-cargo-deps";
-					inherit (finalAttrs) src;
-					cargoRoot = "src-tauri";
-					postPatch = tauriPatch;
-					hash = "sha256-MDWeoumi72bp4+L7ITwHQIjkpzqWNpe4gDrk55dtLvU=";
-				};
+			cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
+				name = "${finalAttrs.pname}-${finalAttrs.version}-cargo-deps";
+				inherit (finalAttrs) src;
+				cargoRoot = "src-tauri";
+				postPatch = tauriPatch;
+				hash = "sha256-MDWeoumi72bp4+L7ITwHQIjkpzqWNpe4gDrk55dtLvU=";
+			};
 
-			npmDeps =
-				pkgs.fetchNpmDeps {
-					inherit (finalAttrs) pname version src;
-					hash = "sha256-dQn4c9EppSz2UvmCTn8+EruR26zXzfB8GonSDrX7uLM=";
-				};
+			npmDeps = pkgs.fetchNpmDeps {
+				inherit (finalAttrs) pname version src;
+				hash = "sha256-dQn4c9EppSz2UvmCTn8+EruR26zXzfB8GonSDrX7uLM=";
+			};
 			npmRoot = ".";
 
 			nativeBuildInputs = with pkgs; [
