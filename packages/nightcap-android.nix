@@ -1,5 +1,5 @@
 {inputs', ...}:
 inputs'.nightcap-android.packages.default.overrideAttrs
-(_finalAttrs: previousAttrs: {
+(previousAttrs: {
 	pname = previousAttrs.pname + "-android";
 })
