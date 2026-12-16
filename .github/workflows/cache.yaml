@@ -3,6 +3,7 @@
 # - updated dependency version tags.
 # - build every package instead of the flake's (nonexistent) default package.
 # - build only the packages whose output paths are absent from the cache, so an unchanged package is neither downloaded nor offered for upload again.
+# - build every output of a selected package (`^*`), not just `meta.outputsToInstall`, so a multi-output package is not selected forever while its extra outputs stay unpublished.
 # - This workflow runs on every push to `alpha`, and is also callable so the Dependabot workflow can deploy the cache for merges it performs with the `GITHUB_TOKEN` (those pushes do not trigger `push` workflows).
 # - Serein's `cargoHash` is refreshed by a preceding job before anything is built, so a moved upstream is deployed with a valid hash instead of failing the build.
 name: Deploy Cache
@@ -131,6 +132,7 @@ jobs:
       - name: Select packages missing from the cache
         env:
           CACHE_URL: https://drazape.github.io/nix-dryBoil
+          UPSTREAM_CACHE_URL: https://cache.nixos.org
           NIX_CONFIG: |
             extra-experimental-features = pipe-operators
         run: |
@@ -144,14 +146,16 @@ jobs:
             )))
           ' > "$RUNNER_TEMP/outputs.txt"
 
-          # A path is cached when its narinfo is on the published site.
-          # That is the index Nix reads, so a hit is exactly what `nix build` would otherwise download.
+          # A path is cached when its narinfo is on the published site or an upstream cache.
+          # The deploy skips paths an upstream cache already serves,
+          # so treating them as missing would select those packages on every run without ever publishing them.
           # A transient failure only means the package is rebuilt.
           cat > "$RUNNER_TEMP/is-cached" <<'EOF'
           path=$2
           hash=${path#/nix/store/}
           hash=${hash%%-*}
-          if ! curl -fsS -o /dev/null --max-time 30 --retry 2 "$CACHE_URL/$hash.narinfo" 2>/dev/null; then
+          if ! curl -fsS -o /dev/null --max-time 30 --retry 2 "$CACHE_URL/$hash.narinfo" 2>/dev/null \
+            && ! curl -fsS -o /dev/null --max-time 30 --retry 2 "$UPSTREAM_CACHE_URL/$hash.narinfo" 2>/dev/null; then
             printf '%s\n' "$1"
           fi
           EOF
@@ -176,7 +180,10 @@ jobs:
           set -euo pipefail
           : > "$RUNNER_TEMP/cache-paths.txt"
           if [ -s "$RUNNER_TEMP/changed.txt" ]; then
-            sed 's|^|.#packages.x86_64-linux.|' "$RUNNER_TEMP/changed.txt" \
+            # `^*` selects every output of a package.
+            # A plain `nix build` only builds `meta.outputsToInstall` (usually just `out`),
+            # so a package with extra outputs (Fladder's `pubcache`/`debug`, the NVIDIA driver's `lib32`/`modsrc`) would be selected again on every run while those outputs were never published.
+            sed 's|^|.#packages.x86_64-linux.|; s|$|^*|' "$RUNNER_TEMP/changed.txt" \
               | xargs nix build --no-link --print-out-paths > "$RUNNER_TEMP/cache-paths.txt"
           else
             echo "Every package is already in the cache; nothing to build."
