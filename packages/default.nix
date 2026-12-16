@@ -24,6 +24,7 @@
 		ami = ./ami;
 		nvidia-470-driver = ./nvidia-470-driver.nix;
 		serein = ./serein.nix;
+		nightcap-android = ./nightcap-android.nix;
 	}
 )
 // {
@@ -34,9 +35,7 @@
 	inherit (inputs'.fish-format.packages) fish-format;
 	inherit (inputs'.fish-lock-buffer.packages) fish-lock-buffer;
 
-	nightcap-android = inputs'.nightcap-android.packages.default;
 	nightcap-mac = inputs'.nightcap-mac.packages.default;
-
 	paperwm = inputs'.paperwm.packages.default; # follow develop for release is incompatible
 	inherit (inputs'.gotohp.packages) gotohp gotohp-cli;
 	inherit (inputs'.hylki.packages) hylki;
