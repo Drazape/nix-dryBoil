@@ -25,6 +25,7 @@
 		nvidia-470-driver = ./nvidia-470-driver.nix;
 		serein = ./serein.nix;
 		nightcap-android = ./nightcap-android.nix;
+		pullyard = ./pullyard.nix;
 	}
 )
 // {

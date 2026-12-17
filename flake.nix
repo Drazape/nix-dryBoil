@@ -121,6 +121,10 @@
 			repo = "ami";
 			flake = false;
 		};
+		pullyard = {
+			url = "https://github.com/pullyard/pullyard/releases/latest/download/PullYard-linux-x86_64.tar.gz";
+			flake = false;
+		};
 
 		fish-awabbre = {
 			type = "github";
