@@ -39,5 +39,10 @@
 	paperwm = inputs'.paperwm.packages.default; # follow develop for release is incompatible
 	inherit (inputs'.gotohp.packages) gotohp gotohp-cli;
 	inherit (inputs'.hylki.packages) hylki;
-	inherit (pkgs) fladder; # cache unfree
+
+	inherit
+		(pkgs) # cache unfree
+		fladder
+		hplipWithPlugin
+		;
 }
