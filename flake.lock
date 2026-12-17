@@ -63,7 +63,9 @@
     },
     "fish-awabbre": {
       "inputs": {
-        "fish-decorate": "fish-decorate",
+        "fish-decorate": [
+          "fish-decorate"
+        ],
         "flake-parts": [
           "flake-parts"
         ],
@@ -89,31 +91,6 @@
       }
     },
     "fish-decorate": {
-      "inputs": {
-        "flake-parts": [
-          "fish-awabbre",
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "fish-awabbre",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797499539,
-        "narHash": "sha256-64zRoi/6foIJP4rMkuXBYJ8ExtWSXzTAbF7qqKTAck4=",
-        "owner": "Drazape",
-        "repo": "fish-decorate",
-        "rev": "91dc4c8fe5ba45242168864f0797376f5e798570",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Drazape",
-        "repo": "fish-decorate",
-        "type": "github"
-      }
-    },
-    "fish-decorate_2": {
       "inputs": {
         "flake-parts": [
           "flake-parts"
@@ -483,7 +460,7 @@
         "chromaleon": "chromaleon",
         "chromaleon-preload": "chromaleon-preload",
         "fish-awabbre": "fish-awabbre",
-        "fish-decorate": "fish-decorate_2",
+        "fish-decorate": "fish-decorate",
         "fish-hashmap": "fish-hashmap",
         "fish-lock-buffer": "fish-lock-buffer",
         "fish-nixenv": "fish-nixenv",
