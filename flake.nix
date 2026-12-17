@@ -130,6 +130,7 @@
 				nixpkgs.follows = "nixpkgs";
 				flake-parts.follows = "flake-parts";
 				treefmt-nix.follows = "treefmt-nix";
+				fish-decorate.follows = "fish-decorate";
 			};
 		};
 		fish-nixenv = {
