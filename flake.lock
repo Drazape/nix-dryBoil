@@ -63,12 +63,8 @@
     },
     "fish-awabbre": {
       "inputs": {
-        "fish-format": [
-          "fish-format"
-        ],
-        "fish-helpText": [
-          "fish-helpText"
-        ],
+        "fish-format": "fish-format",
+        "fish-helpText": "fish-helpText",
         "flake-parts": [
           "flake-parts"
         ],
@@ -93,7 +89,7 @@
         "type": "github"
       }
     },
-    "fish-format": {
+    "fish-decorate": {
       "inputs": {
         "flake-parts": [
           "flake-parts"
@@ -103,11 +99,36 @@
         ]
       },
       "locked": {
-        "lastModified": 1797341122,
-        "narHash": "sha256-0TvLjrBq61myRdslRapP/c/7oAJObeuhHuhjaR/UGkg=",
+        "lastModified": 1797499539,
+        "narHash": "sha256-64zRoi/6foIJP4rMkuXBYJ8ExtWSXzTAbF7qqKTAck4=",
+        "owner": "Drazape",
+        "repo": "fish-decorate",
+        "rev": "91dc4c8fe5ba45242168864f0797376f5e798570",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Drazape",
+        "repo": "fish-decorate",
+        "type": "github"
+      }
+    },
+    "fish-format": {
+      "inputs": {
+        "flake-parts": [
+          "fish-awabbre",
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "fish-awabbre",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797499539,
+        "narHash": "sha256-64zRoi/6foIJP4rMkuXBYJ8ExtWSXzTAbF7qqKTAck4=",
         "owner": "Drazape",
         "repo": "fish-format",
-        "rev": "562e6285922b3027ea345be65da979a9812960bd",
+        "rev": "91dc4c8fe5ba45242168864f0797376f5e798570",
         "type": "github"
       },
       "original": {
@@ -135,9 +156,11 @@
     "fish-helpText": {
       "inputs": {
         "flake-parts": [
+          "fish-awabbre",
           "flake-parts"
         ],
         "nixpkgs": [
+          "fish-awabbre",
           "nixpkgs"
         ]
       },
@@ -486,9 +509,8 @@
         "chromaleon": "chromaleon",
         "chromaleon-preload": "chromaleon-preload",
         "fish-awabbre": "fish-awabbre",
-        "fish-format": "fish-format",
+        "fish-decorate": "fish-decorate",
         "fish-hashmap": "fish-hashmap",
-        "fish-helpText": "fish-helpText",
         "fish-lock-buffer": "fish-lock-buffer",
         "fish-nixenv": "fish-nixenv",
         "flake-parts": "flake-parts",
