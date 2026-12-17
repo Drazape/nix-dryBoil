@@ -129,8 +129,7 @@
 			inputs = {
 				nixpkgs.follows = "nixpkgs";
 				flake-parts.follows = "flake-parts";
-				fish-helpText.follows = "fish-helpText";
-				fish-format.follows = "fish-format";
+				fish-decorate.follows = "fish-decorate";
 				treefmt-nix.follows = "treefmt-nix";
 			};
 		};
@@ -143,19 +142,10 @@
 				flake-parts.follows = "flake-parts";
 			};
 		};
-		fish-helpText = {
+		fish-decorate = {
 			type = "github";
 			owner = "Drazape";
-			repo = "fish-helpText";
-			inputs = {
-				nixpkgs.follows = "nixpkgs";
-				flake-parts.follows = "flake-parts";
-			};
-		};
-		fish-format = {
-			type = "github";
-			owner = "Drazape";
-			repo = "fish-format";
+			repo = "fish-decorate";
 			inputs = {
 				nixpkgs.follows = "nixpkgs";
 				flake-parts.follows = "flake-parts";

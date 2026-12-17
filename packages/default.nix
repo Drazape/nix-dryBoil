@@ -31,8 +31,7 @@
 	# external
 	inherit (inputs'.fish-awabbre.packages) fish-awabbre;
 	inherit (inputs'.fish-nixenv.packages) fish-nixenv;
-	inherit (inputs'.fish-helpText.packages) fish-helpText;
-	inherit (inputs'.fish-format.packages) fish-format;
+	inherit (inputs'.fish-decorate.packages) fish-decorate;
 	inherit (inputs'.fish-lock-buffer.packages) fish-lock-buffer;
 
 	nightcap-mac = inputs'.nightcap-mac.packages.default;
