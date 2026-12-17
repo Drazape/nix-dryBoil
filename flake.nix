@@ -129,7 +129,6 @@
 			inputs = {
 				nixpkgs.follows = "nixpkgs";
 				flake-parts.follows = "flake-parts";
-				fish-decorate.follows = "fish-decorate";
 				treefmt-nix.follows = "treefmt-nix";
 			};
 		};
