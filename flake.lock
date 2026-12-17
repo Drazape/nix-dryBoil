@@ -453,6 +453,19 @@
         "type": "github"
       }
     },
+    "pullyard": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795174570,
+        "narHash": "sha256-cYh7gKOdyovR4qt0RFiVQIICLV46VNX9DC6vrclMMOs=",
+        "type": "tarball",
+        "url": "https://github.com/pullyard/pullyard/releases/latest/download/PullYard-linux-x86_64.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/pullyard/pullyard/releases/latest/download/PullYard-linux-x86_64.tar.gz"
+      }
+    },
     "root": {
       "inputs": {
         "ami": "ami",
@@ -478,6 +491,7 @@
         "nvidia-470xx": "nvidia-470xx",
         "nvidia-470xx-upstream-patches": "nvidia-470xx-upstream-patches",
         "paperwm": "paperwm",
+        "pullyard": "pullyard",
         "serein": "serein",
         "treefmt-nix": "treefmt-nix"
       }

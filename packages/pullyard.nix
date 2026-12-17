@@ -7,11 +7,13 @@
 	...
 }:
 pkgs.stdenvNoCC.mkDerivation {
-	pname = "pullyard";
-	version = "2.15.0";
+	name = "pullyard";
 	src = inputs.pullyard;
 
-	nativeBuildInputs = [pkgs.wrapGAppsHook4 pkgs.autoPatchelfHook];
+	nativeBuildInputs = with pkgs; [
+		wrapGAppsHook4
+		autoPatchelfHook
+	];
 
 	buildInputs = with pkgs; [
 		cairo
@@ -40,11 +42,11 @@ pkgs.stdenvNoCC.mkDerivation {
   '';
 
 	meta = {
-		description = "Native GitHub client for reviewing pull requests with a built-in Claude Code workspace";
+		description = "Native GitHub GPUI client";
 		homepage = "https://github.com/pullyard/pullyard";
 		license = lib.licenses.mit;
 		mainProgram = "pullyard";
 		platforms = lib.platforms.linux;
-		sourceProvenance = with lib.sourceTypes; [binaryNativeCode];
+		sourceProvenance = [lib.sourceTypes.binaryNativeCode];
 	};
 }
