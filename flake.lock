@@ -123,11 +123,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797499539,
-        "narHash": "sha256-64zRoi/6foIJP4rMkuXBYJ8ExtWSXzTAbF7qqKTAck4=",
+        "lastModified": 1797500795,
+        "narHash": "sha256-NBoc5LA9LllhkM7RlMe70ilC9KtEGlKT3w3+yZHtl/A=",
         "owner": "Drazape",
         "repo": "fish-decorate",
-        "rev": "91dc4c8fe5ba45242168864f0797376f5e798570",
+        "rev": "41b59b73865a9918ec754590efeffa0105e083dd",
         "type": "github"
       },
       "original": {
