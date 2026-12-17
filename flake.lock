@@ -63,8 +63,7 @@
     },
     "fish-awabbre": {
       "inputs": {
-        "fish-format": "fish-format",
-        "fish-helpText": "fish-helpText",
+        "fish-decorate": "fish-decorate",
         "flake-parts": [
           "flake-parts"
         ],
@@ -76,11 +75,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797341166,
-        "narHash": "sha256-/a4H9YlOT8L/FZkVlWI6+kHMaStNZb7/Zo8q5fs0LWU=",
+        "lastModified": 1797499826,
+        "narHash": "sha256-/QWNrJcYw6KsKAREdgrV0mJzaEDWtl6dUvHfteKRroc=",
         "owner": "Drazape",
         "repo": "fish-awabbre",
-        "rev": "d7f8b600af8b204f4715d4f78c055383a261a3d7",
+        "rev": "8770feb4df69a47a0825eed4ed2e3ff9ab0daa39",
         "type": "github"
       },
       "original": {
@@ -92,9 +91,11 @@
     "fish-decorate": {
       "inputs": {
         "flake-parts": [
+          "fish-awabbre",
           "flake-parts"
         ],
         "nixpkgs": [
+          "fish-awabbre",
           "nixpkgs"
         ]
       },
@@ -112,14 +113,12 @@
         "type": "github"
       }
     },
-    "fish-format": {
+    "fish-decorate_2": {
       "inputs": {
         "flake-parts": [
-          "fish-awabbre",
           "flake-parts"
         ],
         "nixpkgs": [
-          "fish-awabbre",
           "nixpkgs"
         ]
       },
@@ -127,13 +126,13 @@
         "lastModified": 1797499539,
         "narHash": "sha256-64zRoi/6foIJP4rMkuXBYJ8ExtWSXzTAbF7qqKTAck4=",
         "owner": "Drazape",
-        "repo": "fish-format",
+        "repo": "fish-decorate",
         "rev": "91dc4c8fe5ba45242168864f0797376f5e798570",
         "type": "github"
       },
       "original": {
         "owner": "Drazape",
-        "repo": "fish-format",
+        "repo": "fish-decorate",
         "type": "github"
       }
     },
@@ -150,31 +149,6 @@
       "original": {
         "owner": "JoelTowell",
         "repo": "hashmap.fish",
-        "type": "github"
-      }
-    },
-    "fish-helpText": {
-      "inputs": {
-        "flake-parts": [
-          "fish-awabbre",
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "fish-awabbre",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797340874,
-        "narHash": "sha256-YMtDddDGPjX6QjC1tj70Oju2v1egwQo5OX4xYp2rIaQ=",
-        "owner": "Drazape",
-        "repo": "fish-helpText",
-        "rev": "106d769e147db1cdefee36f0fff6538e4c4913b0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Drazape",
-        "repo": "fish-helpText",
         "type": "github"
       }
     },
@@ -509,7 +483,7 @@
         "chromaleon": "chromaleon",
         "chromaleon-preload": "chromaleon-preload",
         "fish-awabbre": "fish-awabbre",
-        "fish-decorate": "fish-decorate",
+        "fish-decorate": "fish-decorate_2",
         "fish-hashmap": "fish-hashmap",
         "fish-lock-buffer": "fish-lock-buffer",
         "fish-nixenv": "fish-nixenv",
@@ -541,11 +515,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797484076,
-        "narHash": "sha256-dHqiD7KRo8A4xlJkBC0kXKK2KLa6OMDKH+pGZPKQdPY=",
+        "lastModified": 1797492251,
+        "narHash": "sha256-v/gpL1i4uk5WgQQx7ZeTHCmvTGIdp81FKn1nM3K127U=",
         "owner": "ViceVerse-cz",
         "repo": "Serein",
-        "rev": "465a6534b99ac5626ec440ed80c3cbe37a3ca126",
+        "rev": "ff8c84d4c145e4c1866a821ac48293ece466ef76",
         "type": "github"
       },
       "original": {
