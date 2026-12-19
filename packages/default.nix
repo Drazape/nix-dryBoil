@@ -20,6 +20,7 @@
 		gnome-improved-media-controls = ./gnome-improved-media-controls.nix;
 		mosaic-wm-gnome-extension = ./mosaic-wm.nix;
 		fish-hashmap = ./fish-hashmap.nix;
+		puffer-fish = ./puffer-fish.nix;
 		anilist-gtk = ./anilist-gtk;
 		ami = ./ami;
 		nvidia-470-driver = ./nvidia-470-driver.nix;

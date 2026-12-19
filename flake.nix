@@ -108,6 +108,12 @@
 			repo = "hashmap.fish";
 			flake = false;
 		};
+		puffer-fish = {
+			type = "github";
+			owner = "nickeb96";
+			repo = "puffer-fish";
+			flake = false;
+		};
 
 		anilist-gtk = {
 			type = "github";
