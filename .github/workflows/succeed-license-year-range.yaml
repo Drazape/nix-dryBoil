@@ -1,0 +1,28 @@
+name: Succeed copyright year range in License
+
+on:
+  schedule:
+    - cron: '0 0 1 1 *'
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Clone repository
+        uses: actions/checkout@v7
+
+      - name: Update license year
+        uses: p3lim/license-year-updater@v2
+        with:
+          files: LICENSE
+
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          title: 'License: succeed year range'
+          commit-message: 'chore(license): succeed year range'
+          branch: chore/update-license-year
+          delete-branch: true
