@@ -12,7 +12,7 @@ inputs'.serein.packages.serein.override {
 					(finalAttrsFunc finalAttrs)
 					// {
 						cargoLock = null;
-						cargoHash = "sha256-pen4A1Q/kuTZp4odpakOtqIzOmL5R4XDatQqtW0swNc=";
+						cargoHash = "sha256-NhpkvLj/ny9mLdrL6ec5pWNrGsEgG5G6ktJ6PauGEBs=";
 					});
 		};
 }
