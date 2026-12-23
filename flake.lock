@@ -77,11 +77,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797930670,
-        "narHash": "sha256-xMrH2iObQI3eHO+63aKprVOE94r5mxPAbQjuG5NgYRg=",
+        "lastModified": 1798015793,
+        "narHash": "sha256-tyqD/9dVlfTR6U7ii8E5UVMx/YZdXrpvtZ28w6zP+UE=",
         "owner": "Drazape",
         "repo": "fish-awabbre",
-        "rev": "684e8623d7a058823bba01257595d5efe2ecf225",
+        "rev": "9e07023cb1a7c33cd7df467b87ddfa014b5e1b12",
         "type": "github"
       },
       "original": {
@@ -310,11 +310,11 @@
     "mosaic-wm": {
       "flake": false,
       "locked": {
-        "lastModified": 1797792535,
-        "narHash": "sha256-PGwJ9LJbFtcxlndh0Mi0bppYQpnZERQ2s0j6gLlD5ew=",
+        "lastModified": 1797942184,
+        "narHash": "sha256-vSk6MM000yImSkpONVXCDr3FS19Y/Xzbv+8ER8zs1d4=",
         "owner": "CleoMenezesJr",
         "repo": "MosaicWM",
-        "rev": "e5934b5f72d2d6b8b0af5f5ed478c6f742975912",
+        "rev": "f60b1a801c7eed0ed3d1875ae77e91c53d2d5e2c",
         "type": "github"
       },
       "original": {
@@ -333,11 +333,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797925965,
-        "narHash": "sha256-8dTnMXonkciOMEoWG0YBSqcud7s2UfypHOojc7U5160=",
+        "lastModified": 1798004575,
+        "narHash": "sha256-udzt54nf5TGWTsjRbvNTyPmKch42qYlNkrtAJwxr3tI=",
         "owner": "CoderDayton",
         "repo": "nightcap",
-        "rev": "209c3d442814e0a0c95be77d07f01dbffbbbf980",
+        "rev": "b101546f3f92127c85c834c1ce956e5fa3856934",
         "type": "github"
       },
       "original": {
@@ -353,11 +353,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797934907,
-        "narHash": "sha256-VPXLBZZRO8xOXKvtpldKWirveTVTY4xwfjgm1bxUeZk=",
+        "lastModified": 1797995528,
+        "narHash": "sha256-yJyJ4ypuuAodL3x6mJSrqF5aZk63GZ1p38TIaTboHJw=",
         "owner": "CoderDayton",
         "repo": "nightcap-mac",
-        "rev": "c12d771bd466917756f99ed36f80a87bd6b38b91",
+        "rev": "68ff1481868ea957ca8a69f7742793d9415ad7a8",
         "type": "github"
       },
       "original": {
@@ -523,11 +523,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797940659,
-        "narHash": "sha256-v2V+hvkQlk4uBWIhd2dpZSujmS+1X1Wtz+9GrtFxab4=",
+        "lastModified": 1798018418,
+        "narHash": "sha256-ZkUXLhyF3A23KmPI6eT+VTH1FPrTg/aqis6QCSvm4Ls=",
         "owner": "ViceVerse-cz",
         "repo": "Serein",
-        "rev": "31e9be2294974c85c2308fdd94bef3b894117e3d",
+        "rev": "dfc21de2cf305fdaa2b0e94f652b93d852d266f1",
         "type": "github"
       },
       "original": {
