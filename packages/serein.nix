@@ -19,14 +19,15 @@
 })
 .overrideAttrs (previousAttrs: {
 	meta =
-		(builtins.removeAttrs previousAttrs.meta ["maintainers" "teams"])
-		// {
-			longDescription = ''
-        Lightweight, native Discord desktop client written in Rust using egui and wgpu.
-      '';
-			branch = "main";
-			downloadPage = "https://github.com/ViceVerse-cz/Serein/releases";
-			changelog = "https://github.com/ViceVerse-cz/Serein/releases";
-			sourceProvenance = [lib.sourceTypes.fromSource];
-		};
+		lib.fixedPoints.fix (self:
+				(builtins.removeAttrs previousAttrs.meta ["maintainers" "teams"])
+				// {
+					longDescription = ''
+            Lightweight, native Discord desktop client written in Rust using egui and wgpu.
+          '';
+					branch = "main";
+					downloadPage = self.homepage + "/releases";
+					changelog = self.homepage + "/releases";
+					sourceProvenance = [lib.sourceTypes.fromSource];
+				});
 })

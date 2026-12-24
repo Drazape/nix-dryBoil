@@ -19,19 +19,20 @@ pkgs.stdenvNoCC.mkDerivation {
     ${lib.getExe' pkgs.uutils-coreutils-noprefix "cp"} --recursive --no-target-directory -- ./extension/ $install_path
   '';
 
-	meta = {
-		description = "Rethinking window management for GNOME Shell";
-		longDescription = ''
-      GNOME Shell extension that tiles windows automatically in a mosaic layout.
+	meta =
+		lib.fixedPoints.fix (self: {
+				description = "Rethinking window management for GNOME Shell";
+				longDescription = ''
+          GNOME Shell extension that tiles windows automatically in a mosaic layout.
 
-      It uses a radial packing algorithm, shrinks the least recently used windows into clickable live thumbnails, and overflows to another workspace when a workspace fills up.
-    '';
-		branch = "main";
-		homepage = "https://github.com/CleoMenezesJr/MosaicWM";
-		donationPage = "https://github.com/sponsors/CleoMenezesJr";
-		changelog = "https://github.com/CleoMenezesJr/MosaicWM/releases";
-		license = lib.licenses.gpl2Only;
-		sourceProvenance = [lib.sourceTypes.fromSource];
-		platforms = lib.platforms.linux;
-	};
+          It uses a radial packing algorithm, shrinks the least recently used windows into clickable live thumbnails, and overflows to another workspace when a workspace fills up.
+        '';
+				branch = "main";
+				homepage = "https://github.com/CleoMenezesJr/MosaicWM";
+				donationPage = "https://github.com/sponsors/CleoMenezesJr";
+				changelog = self.homepage + "/releases";
+				license = lib.licenses.gpl2Only;
+				sourceProvenance = [lib.sourceTypes.fromSource];
+				platforms = lib.platforms.linux;
+			});
 }

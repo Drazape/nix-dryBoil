@@ -44,19 +44,20 @@ pkgs.stdenv.mkDerivation {
 		libsoup_3
 	];
 
-	meta = {
-		description = "Native desktop client for AniList";
-		longDescription = ''
-      Native GTK4 desktop client for AniList.
+	meta =
+		lib.fixedPoints.fix (self: {
+				description = "Native desktop client for AniList";
+				longDescription = ''
+          Native GTK4 desktop client for AniList.
 
-      Upstream is no longer maintained; this package includes patches porting the 2022 sources to libsoup 3 and the current libadwaita API.
-    '';
-		branch = "master";
-		homepage = "https://github.com/lunananananananana/AniList-GTK";
-		changelog = "https://github.com/lunananananananana/AniList-GTK/releases";
-		license = lib.licenses.gpl3Plus;
-		sourceProvenance = [lib.sourceTypes.fromSource];
-		mainProgram = "ch.laurinneff.AniList-GTK";
-		platforms = lib.platforms.linux;
-	};
+          Upstream is no longer maintained; this package includes patches porting the 2022 sources to libsoup 3 and the current libadwaita API.
+        '';
+				branch = "master";
+				homepage = "https://github.com/lunananananananana/AniList-GTK";
+				changelog = self.homepage + "/releases";
+				license = lib.licenses.gpl3Plus;
+				sourceProvenance = [lib.sourceTypes.fromSource];
+				mainProgram = "ch.laurinneff.AniList-GTK";
+				platforms = lib.platforms.linux;
+			});
 }

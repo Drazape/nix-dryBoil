@@ -65,26 +65,27 @@ pkgs.stdenvNoCC.mkDerivation {
     done
   '';
 
-	meta = {
-		description = "28 Bibata cursor themes, colored using Material Design 3's tonal system";
-		longDescription = ''
-      Collection of Bibata cursor themes for the selected theme variant, colored using Material Design 3's tonal system.
+	meta =
+		lib.fixedPoints.fix (self: {
+				description = "28 Bibata cursor themes, colored using Material Design 3's tonal system";
+				longDescription = ''
+          Collection of Bibata cursor themes for the selected theme variant, colored using Material Design 3's tonal system.
 
-      The package uses the prebuilt release assets and installs the standard Xcursor themes, optionally including Hyprcursor support.
-    '';
-		branch = "master";
-		homepage = "https://github.com/SakibShahariar/material-bibata-cursor";
-		downloadPage = "https://github.com/SakibShahariar/material-bibata-cursor/releases";
-		changelog = "https://github.com/SakibShahariar/material-bibata-cursor/releases";
-		sourceProvenance = [lib.sourceTypes.binaryBytecode];
-		platforms = lib.platforms.linux;
+          The package uses the prebuilt release assets and installs the standard Xcursor themes, optionally including Hyprcursor support.
+        '';
+				branch = "master";
+				homepage = "https://github.com/SakibShahariar/material-bibata-cursor";
+				downloadPage = self.homepage + "/releases";
+				changelog = self.homepage + "/releases";
+				sourceProvenance = [lib.sourceTypes.binaryBytecode];
+				platforms = lib.platforms.linux;
 
-		# though the upstream repository is MIT licensed,
-		# this package uses the pre-built release assets, which are GPL3+ licensed.
-		#
-		# REF:
-		# - https://github.com/SakibShahariar/material-bibata-cursor#license-and-attribution
-		# - https://github.com/Drazape/nix-dryBoil/issues/18
-		license = lib.licenses.gpl3Plus;
-	};
+				# though the upstream repository is MIT licensed,
+				# this package uses the pre-built release assets, which are GPL3+ licensed.
+				#
+				# REF:
+				# - https://github.com/SakibShahariar/material-bibata-cursor#license-and-attribution
+				# - https://github.com/Drazape/nix-dryBoil/issues/18
+				license = lib.licenses.gpl3Plus;
+			});
 }
