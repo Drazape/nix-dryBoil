@@ -21,8 +21,17 @@ pkgs.stdenvNoCC.mkDerivation {
 
 	meta = {
 		description = "Rethinking window management for GNOME Shell";
+		longDescription = ''
+      GNOME Shell extension that tiles windows automatically in a mosaic layout.
+
+      It uses a radial packing algorithm, shrinks the least recently used windows into clickable live thumbnails, and overflows to another workspace when a workspace fills up.
+    '';
+		branch = "main";
 		homepage = "https://github.com/CleoMenezesJr/MosaicWM";
-		license = lib.licenses.gpl2;
+		donationPage = "https://github.com/sponsors/CleoMenezesJr";
+		changelog = "https://github.com/CleoMenezesJr/MosaicWM/releases";
+		license = lib.licenses.gpl2Only;
+		sourceProvenance = [lib.sourceTypes.fromSource];
 		platforms = lib.platforms.linux;
 	};
 }

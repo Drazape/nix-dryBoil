@@ -15,7 +15,7 @@
 		then config.boot.kernelPackages
 		else pkgs.linuxPackages;
 in
-	kernelPackages.nvidiaPackages.mkDriver {
+	(kernelPackages.nvidiaPackages.mkDriver {
 		version = "470.256.02";
 		sha256_64bit = "sha256-1kUYYt62lbsER/O3zWJo9z6BFowQ4sEFl/8/oBNJsd4=";
 		settingsSha256 = "sha256-kftQ4JB0iSlE8r/Ze/+UMnwLzn0nfQtqYXBj+t6Aguk=";
@@ -44,4 +44,16 @@ in
 				"7.3"
 			];
 		patchFlags = ["-p1" "--directory=kernel"];
-	}
+	})
+	.overrideAttrs (previousAttrs: {
+			meta =
+				previousAttrs.meta
+				// {
+					longDescription = ''
+            Legacy NVIDIA 470 driver for Kepler-based GPUs such as the GeForce GT 740.
+
+            Combines kernel compatibility patches for newer Linux kernels with the proprietary NVIDIA driver release.
+          '';
+					branch = "470";
+				};
+		})

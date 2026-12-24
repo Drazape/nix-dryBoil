@@ -58,8 +58,17 @@ pkgs.stdenvNoCC.mkDerivation {
 
 	meta = {
 		description = "Multi-client for the Bitwarden platform and KeePass (KDBX)";
+		longDescription = ''
+      Third-party multi-client for the Bitwarden platform and KeePass (KDBX) files, with offline access, passkeys, and a watchtower for finding weak or reused passwords.
+
+      This package uses the prebuilt Linux jpackage bundle, which includes its own JetBrains Runtime.
+    '';
+		branch = "master";
 		homepage = "https://github.com/AChep/keyguard-app";
+		downloadPage = "https://github.com/AChep/keyguard-app/releases";
+		changelog = "https://github.com/AChep/keyguard-app/releases";
 		license = lib.licenses.unfreeRedistributable;
+		sourceProvenance = [lib.sourceTypes.binaryNativeCode lib.sourceTypes.binaryBytecode];
 		mainProgram = "keyguard";
 		platforms = lib.platforms.linux;
 	};

@@ -42,11 +42,20 @@ pkgs.stdenvNoCC.mkDerivation {
   '';
 
 	meta = {
-		description = "Native GitHub GPUI client";
+		description = "Native GitHub pull request review client";
+		longDescription = ''
+      Native desktop app for reviewing GitHub pull requests, reading diffs, leaving inline comments, and merging.
+
+      On Linux it is built with GTK 4 and libadwaita. This package uses the prebuilt Linux portable release.
+    '';
+		branch = "main";
 		homepage = "https://github.com/pullyard/pullyard";
+		donationPage = "https://checkout.dodopayments.com/buy/pdt_0NpmyolvMAwxrA4eQBgpO?quantity=1";
+		downloadPage = "https://github.com/pullyard/pullyard/releases";
+		changelog = "https://github.com/pullyard/pullyard/releases";
 		license = lib.licenses.mit;
+		sourceProvenance = [lib.sourceTypes.binaryNativeCode];
 		mainProgram = "pullyard";
 		platforms = lib.platforms.linux;
-		sourceProvenance = [lib.sourceTypes.binaryNativeCode];
 	};
 }

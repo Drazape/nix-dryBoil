@@ -67,7 +67,16 @@ pkgs.stdenvNoCC.mkDerivation {
 
 	meta = {
 		description = "28 Bibata cursor themes, colored using Material Design 3's tonal system";
+		longDescription = ''
+      Collection of Bibata cursor themes for the selected theme variant, colored using Material Design 3's tonal system.
+
+      The package uses the prebuilt release assets and installs the standard Xcursor themes, optionally including Hyprcursor support.
+    '';
+		branch = "master";
 		homepage = "https://github.com/SakibShahariar/material-bibata-cursor";
+		downloadPage = "https://github.com/SakibShahariar/material-bibata-cursor/releases";
+		changelog = "https://github.com/SakibShahariar/material-bibata-cursor/releases";
+		sourceProvenance = [lib.sourceTypes.binaryBytecode];
 		platforms = lib.platforms.linux;
 
 		# though the upstream repository is MIT licensed,

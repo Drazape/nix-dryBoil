@@ -86,7 +86,15 @@ in
 
 			meta = {
 				description = "AniList desktop client";
+				longDescription = ''
+          AniList desktop client built with Next.js and Tauri.
+
+          This package ports the Rust shell from Tauri v1 to Tauri v2 for WebKitGTK 4.1 compatibility and reads the AniList access token from dconf.
+        '';
+				branch = "main";
 				homepage = "https://github.com/zigamacele/ami";
+				changelog = "https://github.com/zigamacele/ami/releases";
+				sourceProvenance = [lib.sourceTypes.fromSource];
 				mainProgram = "ami";
 				platforms = lib.platforms.linux;
 			};

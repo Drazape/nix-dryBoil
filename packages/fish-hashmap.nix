@@ -15,8 +15,17 @@ pkgs.stdenvNoCC.mkDerivation {
   '';
 
 	meta = {
-		description = "Hash maps for Fish with list values, reference semantics, and scoped lifetime.";
+		description = "Hash maps for Fish with list values, reference semantics, and scoped lifetime";
+		longDescription = ''
+      Hash map implementation for Fish with list-valued entries, shared mutable references, insertion ordering, and a lifetime that follows Fish scope.
+
+      Requires Fish 4 or later.
+    '';
+		branch = "main";
 		homepage = "https://github.com/JoelTowell/hashmap.fish";
+		changelog = "https://github.com/JoelTowell/hashmap.fish/releases";
 		license = lib.licenses.mit;
+		sourceProvenance = [lib.sourceTypes.fromSource];
+		platforms = lib.platforms.unix;
 	};
 }

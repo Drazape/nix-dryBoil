@@ -43,8 +43,18 @@ pkgs.stdenvNoCC.mkDerivation {
 
 	meta = {
 		description = "Change your GNOME Shell and GTK accent colors dynamically based on your wallpaper";
+		longDescription = ''
+      GNOME Shell extension that changes GNOME Shell, Adwaita, adw-gtk3, and app or folder icon accent colors dynamically based on the wallpaper.
+
+      The extension is taken from the upstream release archive, while the optional chromaleon-preload library is built from source.
+    '';
+		branch = "main";
 		homepage = "https://github.com/Fabito02/ChromaLeon";
+		donationPage = "https://github.com/sponsors/Fabito02";
+		downloadPage = "https://github.com/Fabito02/ChromaLeon/releases";
+		changelog = "https://github.com/Fabito02/ChromaLeon/releases";
 		license = lib.licenses.gpl3Plus;
+		sourceProvenance = [lib.sourceTypes.fromSource lib.sourceTypes.binaryBytecode];
 		platforms = lib.platforms.linux;
 	};
 }
