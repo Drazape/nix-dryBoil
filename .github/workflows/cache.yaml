@@ -6,6 +6,8 @@
 # - build every output of a selected package (`^*`), not just `meta.outputsToInstall`, so a multi-output package is not selected forever while its extra outputs stay unpublished.
 # - This workflow runs on every push to `alpha`, and is also callable so the Dependabot workflow can deploy the cache for merges it performs with the `GITHUB_TOKEN` (those pushes do not trigger `push` workflows).
 # - The hand-maintained `cargoHash` pins (Serein, Zapfast) are refreshed by a preceding job before anything is built, so a moved upstream is deployed with a valid hash instead of failing the build.
+# - The static site is generated from locally restored narinfo metadata instead of letting the deploy action fetch every release asset through its rate-limited GitHub API client (4 seconds per request), which dominated the workflow's runtime.
+# - Upstream Nix is installed instead of Determinate Nix, which logs in to FlakeHub and enables its caches here; those caches answer 401 and make every Nix operation retry them.
 name: Deploy Cache
 
 on:
@@ -43,6 +45,10 @@ jobs:
 
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@main
+        with:
+          # Determinate Nix logs in to FlakeHub and enables its binary caches, which answer 401 here
+          # and make every Nix operation retry them. Upstream Nix is all this workflow needs.
+          determinate: false
 
       - name: Recompute cargoHashes
         env:
@@ -141,8 +147,12 @@ jobs:
           summary: true
           async: true # skip 1.5 min delay by running in parallel
 
-      - name: install Determinate Nix
+      - name: install Nix
         uses: DeterminateSystems/nix-installer-action@main
+        with:
+          # Determinate Nix logs in to FlakeHub and enables its binary caches, which answer 401 here
+          # and make every Nix operation retry them. Upstream Nix is all this workflow needs.
+          determinate: false
 
       - name: Select packages missing from the cache
         env:
@@ -204,6 +214,74 @@ jobs:
             echo "Every package is already in the cache; nothing to build."
           fi
 
+      - name: Prefetch cached narinfo metadata
+        env:
+          CACHE_URL: https://drazape.github.io/nix-dryBoil
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          narinfo_dir="$RUNNER_TEMP/static-nix-cache-storage/narinfo"
+          mkdir -p "$narinfo_dir"
+
+          # The published site carries an archive of every narinfo, so a normal run
+          # restores all metadata with one request instead of one request per asset.
+          archive="$RUNNER_TEMP/narinfos.tar.gz"
+          if curl -fsSL --max-time 60 --retry 2 -o "$archive" "$CACHE_URL/narinfos.tar.gz" \
+            && tar -xzf "$archive" -C "$narinfo_dir"; then
+            echo "Restored narinfo metadata from $CACHE_URL/narinfos.tar.gz."
+          else
+            rm -f "$archive"
+            rm -rf "$narinfo_dir"
+            mkdir -p "$narinfo_dir"
+            echo "No usable narinfo archive on the published site; fetching release assets."
+          fi
+
+          # Reconcile against the release assets to pick up metadata from an earlier
+          # failed publish, and to populate the directory on the first run.
+          # Listing assets with gh is fast; the action's client paces API calls 4s apart.
+          releases="$RUNNER_TEMP/cache-releases.tsv"
+          assets="$RUNNER_TEMP/cache-narinfo-assets.tsv"
+          gh api --paginate "repos/$REPO/releases?per_page=100" \
+            --jq '.[] | select(.tag_name == "nix-cache" or (.tag_name | test("^nix-cache-[0-9]{6}$"))) | [.id, .tag_name] | @tsv' \
+            > "$releases"
+          : > "$assets"
+          while IFS=$'\t' read -r id tag; do
+            TAG="$tag" gh api --paginate "repos/$REPO/releases/$id/assets?per_page=100" \
+              --jq '.[] | select((.name | endswith(".narinfo")) and ((.state // "uploaded") == "uploaded")) | [env.TAG, .name, .browser_download_url] | @tsv'
+          done < "$releases" > "$assets"
+
+          cut -f2 "$assets" | sort -u > "$RUNNER_TEMP/cache-narinfo-names.txt"
+          find "$narinfo_dir" -maxdepth 1 -name '*.narinfo' -printf '%f\n' | sort -u > "$RUNNER_TEMP/local-narinfo-names.txt"
+          comm -23 "$RUNNER_TEMP/cache-narinfo-names.txt" "$RUNNER_TEMP/local-narinfo-names.txt" \
+            > "$RUNNER_TEMP/missing-narinfo-names.txt"
+          awk 'BEGIN { FS = "\t" }
+            FILENAME == ARGV[1] { missing[$1] = 1; next }
+            missing[$2] && !seen[$2]++ { print }' \
+            "$RUNNER_TEMP/missing-narinfo-names.txt" "$assets" \
+            > "$RUNNER_TEMP/missing-narinfo-assets.tsv"
+
+          missing=$(wc -l < "$RUNNER_TEMP/missing-narinfo-names.txt")
+          total=$(wc -l < "$RUNNER_TEMP/cache-narinfo-names.txt")
+          echo "Fetching $missing narinfo asset(s) missing locally (out of $total)."
+          if [ "$missing" -gt 0 ]; then
+            cat > "$RUNNER_TEMP/fetch-narinfo" <<'EOF'
+          set -euo pipefail
+          tag=$1 name=$2 url=$3
+          tmp="$NARINFO_DIR/$name.tmp"
+          # Download from the public release URL rather than the API asset endpoint.
+          curl -fsSL --connect-timeout 10 --max-time 60 --retry 3 --retry-delay 1 -o "$tmp" "$url"
+          # Older metadata may point at a relative NAR path; pin it to the asset's release shard.
+          if grep -qE '^URL: nar/' "$tmp"; then
+            nar=$(sed -nE 's/^URL: nar\/([^[:space:]]+).*/\1/p' "$tmp" | head -n1)
+            sed -i -E "s|^URL: nar/[^[:space:]]+.*|URL: https://github.com/${REPO}/releases/download/${tag}/${nar}|" "$tmp"
+          fi
+          mv "$tmp" "$NARINFO_DIR/$name"
+          EOF
+            export NARINFO_DIR="$narinfo_dir" REPO
+            xargs -r -P 16 -n 3 bash "$RUNNER_TEMP/fetch-narinfo" < "$RUNNER_TEMP/missing-narinfo-assets.tsv"
+          fi
+
       - name: deploy Static Nix Cache
         uses: randymarsh77/static-nix-cache/deploy@v1
         with:
@@ -213,7 +291,42 @@ jobs:
           signing-key: ${{ secrets.NIX_CACHE_SIGNING_KEY }}
           upstream-caches: https://cache.nixos.org
           skip-fixed-output: true
-          static: ./site
+          # The static site is generated below from the prefetched metadata, so the
+          # action does not refetch every narinfo through its paced API client.
+
+      - name: Generate static Nix cache site
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          narinfo_dir="$RUNNER_TEMP/static-nix-cache-storage/narinfo"
+          site=./site
+          rm -rf "$site"
+          mkdir -p "$site"
+
+          cat > "$site/nix-cache-info" <<'EOF'
+          StoreDir: /nix/store
+          WantMassQuery: 1
+          Priority: 30
+          EOF
+          printf '/nar/:filename https://github.com/%s/releases/download/nix-cache/:filename 302\n' "$REPO" > "$site/_redirects"
+          : > "$site/.nojekyll"
+
+          count=0
+          while IFS= read -r -d '' file; do
+            base=${file##*/}
+            sed -E \
+              -e 's/^([A-Za-z]+):$/\1: /' \
+              -e "s|^URL: nar/([^[:space:]]+).*|URL: https://github.com/${REPO}/releases/download/nix-cache/\1|" \
+              "$file" > "$site/$base"
+            count=$((count + 1))
+          done < <(find "$narinfo_dir" -maxdepth 1 -type f -name '*.narinfo' -print0 | sort -z)
+          echo "Generated $count narinfo file(s)."
+
+          # Keep an archive of all narinfo files on the published site for the next run.
+          find "$site" -maxdepth 1 -type f -name '*.narinfo' -printf '%f\0' \
+            | tar -C "$site" --null -T - -czf "$RUNNER_TEMP/narinfos.tar.gz"
+          mv "$RUNNER_TEMP/narinfos.tar.gz" "$site/narinfos.tar.gz"
 
       # A re-run of a failed job keeps artifacts from earlier attempts.
       # Naming the artifact per attempt prevents deploy-pages from finding multiple artifacts named "github-pages" on a retried run.
