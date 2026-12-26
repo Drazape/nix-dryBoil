@@ -25,6 +25,7 @@
 		ami = ./ami;
 		nvidia-470-driver = ./nvidia-470-driver.nix;
 		serein = ./serein.nix;
+		zapfast = ./zapfast.nix;
 		nightcap-android = ./nightcap-android.nix;
 		pullyard = ./pullyard.nix;
 	}
@@ -40,7 +41,6 @@
 	paperwm = inputs'.paperwm.packages.default; # follow develop for release is incompatible
 	inherit (inputs'.gotohp.packages) gotohp gotohp-cli;
 	inherit (inputs'.hylki.packages) hylki;
-	inherit (inputs'.zapfast.packages) zapfast;
 
 	inherit
 		(pkgs) # cache unfree

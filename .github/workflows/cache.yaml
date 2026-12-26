@@ -5,7 +5,7 @@
 # - build only the packages whose output paths are absent from the cache, so an unchanged package is neither downloaded nor offered for upload again.
 # - build every output of a selected package (`^*`), not just `meta.outputsToInstall`, so a multi-output package is not selected forever while its extra outputs stay unpublished.
 # - This workflow runs on every push to `alpha`, and is also callable so the Dependabot workflow can deploy the cache for merges it performs with the `GITHUB_TOKEN` (those pushes do not trigger `push` workflows).
-# - Serein's `cargoHash` is refreshed by a preceding job before anything is built, so a moved upstream is deployed with a valid hash instead of failing the build.
+# - The hand-maintained `cargoHash` pins (Serein, Zapfast) are refreshed by a preceding job before anything is built, so a moved upstream is deployed with a valid hash instead of failing the build.
 name: Deploy Cache
 
 on:
@@ -23,13 +23,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Serein vendors its Rust dependencies from an upstream `Cargo.lock`, not a lock file in this repository.
-  # As such, nixpkgs cannot derive the dependency hash, and it is pinned by hand in `packages/serein.nix`.
-  # That pin goes stale whenever the `serein` flake input moves.
-  # Refresh it first so the build below checks out the corrected commit.
+  # Serein and Zapfast vendor their Rust dependencies from an upstream `Cargo.lock`, not a lock file in this repository.
+  # As such, nixpkgs cannot derive their dependency hashes, and they are pinned by hand in `packages/serein.nix` and `packages/zapfast.nix`.
+  # Those pins go stale whenever the corresponding flake input moves.
+  # Refresh them first so the build below checks out the corrected commit.
   # The update is pushed with the workflow token, which does not trigger another `push` run,
   # so this run continues with the refreshed commit instead of starting over.
-  # We aren't simply using the upstream Cargo lock to spare clients having to clone git repositories for hash calculation.
+  # We aren't simply using the upstream Cargo locks to spare clients having to clone git repositories for hash calculation.
   update-cargo-hash:
     name: Update Cargo Hash
     runs-on: ubuntu-latest
@@ -44,66 +44,81 @@ jobs:
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@main
 
-      - name: Recompute cargoHash
+      - name: Recompute cargoHashes
         env:
           NIX_CONFIG: |
             extra-experimental-features = pipe-operators
         run: |
           set -euo pipefail
 
-          file=packages/serein.nix
           fake_hash='sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='
-
-          current_hash=$(sed -nE 's/^.*cargoHash = "(sha256-[^"]+)".*$/\1/p' "$file")
-          if [ -z "$current_hash" ]; then
-            echo "::error::Could not find a cargoHash in $file."
-            exit 1
-          fi
-
-          # Replace the pin with an impossible hash.
-          # The dependency fetch is a fixed-output derivation, so it can neither be substituted
-          # nor accepted; Nix builds it once and reports the hash it actually produced.
-          sed -i -E "s|cargoHash = \"sha256-[^\"]+\"|cargoHash = \"$fake_hash\"|" "$file"
-
-          # The build is expected to fail: the “got” hash in the error is the whole point.
-          # The dependency fetch fails long before anything is compiled.
-          if nix build --no-link ".#packages.x86_64-linux.serein" > "$RUNNER_TEMP/build.log" 2>&1; then
-            echo "::error::Serein built with an impossible cargoHash; cannot compute a new one."
-            exit 1
-          fi
-
-          new_hash=$(grep -oE 'got:[[:space:]]*sha256-[A-Za-z0-9+/=]+' "$RUNNER_TEMP/build.log" \
-            | head -n1 | sed -E 's/^got:[[:space:]]*//' || true)
-          if [ -z "$new_hash" ]; then
-            echo "::error::Could not read a new cargoHash from the build output."
-            cat "$RUNNER_TEMP/build.log"
-            exit 1
-          fi
-
-          if [ "$new_hash" = "$current_hash" ]; then
-            git checkout -- "$file"
-            echo "cargoHash is already up to date ($current_hash)."
-            exit 0
-          fi
-
-          sed -i -E "s|cargoHash = \"sha256-[^\"]+\"|cargoHash = \"$new_hash\"|" "$file"
+          changed_packages=()
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$file"
-          git commit -m "chore(deps): serein: update cargo hash"
+
+          # <package attribute>:<file that pins its cargoHash>
+          for entry in serein:packages/serein.nix zapfast:packages/zapfast.nix; do
+            package=${entry%%:*}
+            file=${entry#*:}
+
+            current_hash=$(sed -nE 's/^.*cargoHash = "(sha256-[^"]+)".*$/\1/p' "$file")
+            if [ -z "$current_hash" ]; then
+              echo "::error::Could not find a cargoHash in $file."
+              exit 1
+            fi
+
+            # Replace the pin with an impossible hash.
+            # The dependency fetch is a fixed-output derivation, so it can neither be substituted
+            # nor accepted; Nix builds it once and reports the hash it actually produced.
+            sed -i -E "s|cargoHash = \"sha256-[^\"]+\"|cargoHash = \"$fake_hash\"|" "$file"
+
+            # The build is expected to fail: the “got” hash in the error is the whole point.
+            # The dependency fetch fails long before anything is compiled.
+            log="$RUNNER_TEMP/build-$package.log"
+            if nix build --no-link ".#packages.x86_64-linux.$package" > "$log" 2>&1; then
+              echo "::error::${package} built with an impossible cargoHash; cannot compute a new one."
+              exit 1
+            fi
+
+            new_hash=$(grep -oE 'got:[[:space:]]*sha256-[A-Za-z0-9+/=]+' "$log" \
+              | head -n1 | sed -E 's/^got:[[:space:]]*//' || true)
+            if [ -z "$new_hash" ]; then
+              echo "::error::Could not read a new cargoHash for $package from the build output."
+              cat "$log"
+              exit 1
+            fi
+
+            if [ "$new_hash" = "$current_hash" ]; then
+              git checkout -- "$file"
+              echo "$package cargoHash is already up to date ($current_hash)."
+              continue
+            fi
+
+            sed -i -E "s|cargoHash = \"sha256-[^\"]+\"|cargoHash = \"$new_hash\"|" "$file"
+
+            git add "$file"
+            git commit -m "chore(deps): $package: update cargo hash"
+            changed_packages+=("$package")
+            echo "$package cargoHash updated to $new_hash."
+          done
+
+          if [ "${#changed_packages[@]}" -eq 0 ]; then
+            echo "All cargoHashes are up to date."
+            exit 0
+          fi
 
           # A push can land between checkout and here; rebase onto the new tip and retry.
           for _ in 1 2 3; do
             if git push origin HEAD:alpha; then
-              echo "Pushed cargoHash $new_hash."
+              echo "Pushed cargoHash updates for: ${changed_packages[*]}."
               exit 0
             fi
             git fetch origin alpha:refs/remotes/origin/alpha
             git rebase origin/alpha
           done
 
-          echo "::error::Could not push the updated cargoHash after 3 attempts."
+          echo "::error::Could not push the updated cargoHashes after 3 attempts."
           exit 1
 
   build-and-deploy:
