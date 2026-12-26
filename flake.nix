@@ -95,6 +95,12 @@
 				flake-parts.follows = "flake-parts";
 			};
 		};
+		zapfast = {
+			type = "github";
+			owner = "crmne";
+			repo = "zapfast";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
 		hylki = {
 			type = "github";
 			owner = "clementpoiret";
