@@ -8,6 +8,7 @@
 # - The hand-maintained `cargoHash` pins (Serein, Zapfast) are refreshed by a preceding job before anything is built, so a moved upstream is deployed with a valid hash instead of failing the build.
 # - The static site is generated from locally restored narinfo metadata instead of letting the deploy action fetch every release asset through its rate-limited GitHub API client (4 seconds per request), which dominated the workflow's runtime.
 # - Upstream Nix is installed instead of Determinate Nix, which logs in to FlakeHub and enables its caches here; those caches answer 401 and make every Nix operation retry them.
+# - Nix's connect timeout is disabled for the deploy job because the action's first release-index lookup takes longer than the default, and libcurl counts time queued behind its connection limit toward that timeout.
 name: Deploy Cache
 
 on:
@@ -134,6 +135,15 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
+    env:
+      # The deploy action pages through all cache release assets with a 4-second
+      # gap per API request on its first cache lookup. Nix queues requests beyond
+      # its 25-connection limit, and libcurl counts that wait toward connect-timeout.
+      # The deploy only talks to the local cache server; a dead server refuses
+      # connections immediately instead of hanging.
+      NIX_CONFIG: |
+        extra-experimental-features = pipe-operators
+        connect-timeout = 0
     steps:
       - uses: actions/checkout@v7
         with:
