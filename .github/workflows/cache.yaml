@@ -4,6 +4,7 @@
 # - build every package instead of the flake's (nonexistent) default package.
 # - build only the packages whose output paths are absent from the cache, so an unchanged package is neither downloaded nor offered for upload again.
 # - build every output of a selected package (`^*`), not just `meta.outputsToInstall`, so a multi-output package is not selected forever while its extra outputs stay unpublished.
+# - build one derivation at a time (`max-jobs = 1`), so several heavy Rust/Flutter builds do not exhaust the runner's memory and get `nix` OOM-killed (signal 9).
 # - This workflow runs on every push to `alpha`, and is also callable so the Dependabot workflow can deploy the cache for merges it performs with the `GITHUB_TOKEN` (those pushes do not trigger `push` workflows).
 # - The hand-maintained `cargoHash` pins (Serein, Zapfast) are refreshed by a preceding job before anything is built, so a moved upstream is deployed with a valid hash instead of failing the build.
 # - The static site is generated from locally restored narinfo metadata instead of letting the deploy action fetch every release asset through its rate-limited GitHub API client (4 seconds per request), which dominated the workflow's runtime.
@@ -211,6 +212,9 @@ jobs:
             extra-experimental-features = pipe-operators
             extra-substituters = https://drazape.github.io/nix-dryBoil?priority=90
             extra-trusted-public-keys = Drazape-nix-dryBoil-cache-1:ME8V1Dx4XGUOAYIpix2zRYt4w1aqts6/RCCSIBPo268=
+            # A single `nix build` of all selected packages otherwise builds several heavy derivations in parallel on the 4-core runner,
+            # exhausting its 16 GiB of memory and getting `nix` killed by SIGKILL.
+            max-jobs = 1
         run: |
           set -euo pipefail
           : > "$RUNNER_TEMP/cache-paths.txt"
