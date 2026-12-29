@@ -1,6 +1,6 @@
 # GT 740 is Kepler: 470.256.02 is the last NVIDIA branch that supports it.
 # `inputs.nvidia-470xx` (haxllo/nvidia-470xx-linux-7.0) carries the kernel-compatibility patch series for the 470 driver up to Linux 7.0. That repository does not ship the
-# 7.2/7.3 fixes yet, so the remainder comes from joanbm/nvidia-470xx-linux-mainline
+# 7.2-7.5 fixes yet, so the remainder comes from joanbm/nvidia-470xx-linux-mainline
 # (the same series nixpkgs' `legacy_470` is built from).
 {
 	config ? null,
@@ -42,6 +42,10 @@ in
 				"7.2-part2"
 				"7.2-part3"
 				"7.3"
+				"7.4"
+				"7.5-part1"
+				"7.5-part2"
+				"7.5-part3"
 			];
 		patchFlags = ["-p1" "--directory=kernel"];
 	})
