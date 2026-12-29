@@ -1,7 +1,7 @@
 # GT 740 is Kepler: 470.256.02 is the last NVIDIA branch that supports it.
-# `inputs.nvidia-470xx` (haxllo/nvidia-470xx-linux-7.0) carries the kernel-compatibility patch series for the 470 driver up to Linux 7.0. That repository does not ship the
-# 7.2-7.5 fixes yet, so the remainder comes from joanbm/nvidia-470xx-linux-mainline
-# (the same series nixpkgs' `legacy_470` is built from).
+# `inputs.nvidia-470xx` (haxllo/nvidia-470xx-linux-7.0) carries the base conftest
+# and compiler fixes for the 470 driver. Kernel-compatibility patches for Linux
+# 7.4 and newer come from joanbm/nvidia-470xx-linux-mainline.
 {
 	config ? null,
 	inputs,
@@ -27,21 +27,8 @@ in
 				"0002-Fix-conftest-to-use-a-short-wchar_t"
 				"0003-Fix-conftest-to-use-nv_drm_gem_vmap-which-has-the-se"
 				"nvidia-470xx-fix-gcc-15"
-				"kernel-6.10"
-				"kernel-6.12"
-				"nvidia-470xx-fix-linux-6.13"
-				"nvidia-470xx-fix-linux-6.14"
-				"nvidia-470xx-fix-linux-6.15"
-				"nvidia-470xx-fix-linux-6.17"
-				"nvidia-470xx-fix-linux-6.19-part1"
-				"nvidia-470xx-fix-linux-6.19-part2"
-				"nvidia-470xx-fix-linux-7.0-dma-fence"
 			]
 			++ builtins.map (patch: inputs.nvidia-470xx-upstream-patches + "/patches/nvidia-470xx-fix-linux-${patch}.patch") [
-				"7.2-part1"
-				"7.2-part2"
-				"7.2-part3"
-				"7.3"
 				"7.4"
 				"7.5-part1"
 				"7.5-part2"
