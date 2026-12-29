@@ -472,8 +472,8 @@
     "pullyard": {
       "flake": false,
       "locked": {
-        "lastModified": 1795174570,
-        "narHash": "sha256-cYh7gKOdyovR4qt0RFiVQIICLV46VNX9DC6vrclMMOs=",
+        "lastModified": 1798536135,
+        "narHash": "sha256-Qp0o9bHjDxnB1OEraoVuxvbyfE/SLAIWMokRKbW4kpA=",
         "type": "tarball",
         "url": "https://github.com/pullyard/pullyard/releases/latest/download/PullYard-linux-x86_64.tar.gz"
       },
