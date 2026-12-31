@@ -3,7 +3,7 @@
 	inputs',
 	...
 }: let
-	cargoHash = "sha256-GZG594S8hK1xUlobOcuz/NCqi0xg4zGQs2Dat2lUu6o=";
+	cargoHash = "sha256-yHK9sA0vjV/GhUZTzIAjOrX7vDss8XjiSCYz7hJ0ob4=";
 in
 	inputs'.zapfast.packages.zapfast.overrideAttrs (previousAttrs: {
 		inherit cargoHash;
