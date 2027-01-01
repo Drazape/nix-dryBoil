@@ -13,7 +13,7 @@
 					(finalAttrsFunc finalAttrs)
 					// {
 						cargoLock = null;
-						cargoHash = "sha256-Z6y9qWrFMWzVXqyHebAfAE0J2O7jMSa7b636FtQeqZ4=";
+						cargoHash = "sha256-jwn9D3awqM36BrUn2Ozt+MR45uUIJlE1H+kPpY2UK1c=";
 					});
 		};
 })
