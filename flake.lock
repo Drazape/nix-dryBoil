@@ -77,11 +77,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798778743,
-        "narHash": "sha256-s9aPy99wvC3Vy8vXbwZRT21B2hz2QklrcVkKq/qk4w4=",
+        "lastModified": 1798796141,
+        "narHash": "sha256-EOIdqSC0HI3Y2JkiV5rtfqE1/5j/Tm6YQmlbomyLFqU=",
         "owner": "Drazape",
         "repo": "fish-awabbre",
-        "rev": "2d28842d8bb49e5ba4f1ec257841ee8b1cedd693",
+        "rev": "3db4827eae9574475c27f5917baa2fd2033737fa",
         "type": "github"
       },
       "original": {
@@ -545,11 +545,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798778707,
-        "narHash": "sha256-RbmGtNBPcVbuhCp9RI8H+xnlQyny9FO492C71EbII/g=",
+        "lastModified": 1798793889,
+        "narHash": "sha256-XgD+wmMb/Up/Y/maE408Q/kW8ZfCjhP0mVAI/9IFlRU=",
         "owner": "ViceVerse-cz",
         "repo": "Serein",
-        "rev": "2d1acda94c875ff6b30a6f3030aee02507c20c8d",
+        "rev": "9d283a3d8204cba5ea54d573216f5dc4c61335e7",
         "type": "github"
       },
       "original": {
@@ -601,11 +601,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798628565,
-        "narHash": "sha256-zsi9b0blk1ORfwmjpC4ihGJHgTryhOkxXRL95NXX+Bk=",
+        "lastModified": 1798794019,
+        "narHash": "sha256-mnHASyGWGQpclMHexunK+AWme2LvWSxTU2tUbAUwrR8=",
         "owner": "crmne",
         "repo": "zapfast",
-        "rev": "9e5d1f8360114acc733e6a58ba3c091bcfaec470",
+        "rev": "5497eb19c45077a015f2f98c194b49f495070de6",
         "type": "github"
       },
       "original": {
