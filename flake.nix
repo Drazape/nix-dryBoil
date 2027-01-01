@@ -54,6 +54,12 @@
 			flake = false;
 		};
 
+		gnome-bluetooth-battery-indicator = {
+			type = "github";
+			owner = "MichalW";
+			repo = "gnome-bluetooth-battery-indicator";
+			flake = false;
+		};
 		gnome-improved-media-controls = {
 			type = "github";
 			owner = "m-obeid";

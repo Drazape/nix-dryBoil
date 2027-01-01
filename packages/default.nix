@@ -17,6 +17,7 @@
 		material-bibata-cursor = ./material-bibata-cursor;
 		keyguard = ./keyguard.nix;
 		chromaleon-gnome-extension = ./ChromaLeon.nix;
+		gnome-bluetooth-battery-indicator = ./bluetooth-battery-gnome-extension.nix;
 		gnome-improved-media-controls = ./gnome-improved-media-controls.nix;
 		mosaic-wm-gnome-extension = ./mosaic-wm.nix;
 		fish-hashmap = ./fish-hashmap.nix;
