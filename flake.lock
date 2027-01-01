@@ -212,6 +212,22 @@
         "type": "indirect"
       }
     },
+    "gnome-bluetooth-battery-indicator": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791358889,
+        "narHash": "sha256-7nyIDHRP8bpd/RmLMn1Ge00uiHBOTZXxlje6GUEg3fo=",
+        "owner": "MichalW",
+        "repo": "gnome-bluetooth-battery-indicator",
+        "rev": "6a9cafc3208a5403397ec1ad02ac3739b9e24d49",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MichalW",
+        "repo": "gnome-bluetooth-battery-indicator",
+        "type": "github"
+      }
+    },
     "gnome-improved-media-controls": {
       "flake": false,
       "locked": {
@@ -494,6 +510,7 @@
         "fish-lock-buffer": "fish-lock-buffer",
         "fish-nixenv": "fish-nixenv",
         "flake-parts": "flake-parts",
+        "gnome-bluetooth-battery-indicator": "gnome-bluetooth-battery-indicator",
         "gnome-improved-media-controls": "gnome-improved-media-controls",
         "gotohp": "gotohp",
         "hylki": "hylki",
