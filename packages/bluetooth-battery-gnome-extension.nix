@@ -1,6 +1,21 @@
-{pkgs, ...}:
-pkgs.gnomeExtensions.bluetooth-battery.override {
-	version = 49;
-	sha256 = "1iflbrfg2vni9gqfslk4lpaj0kfx2ypwvlqyj7xrqcf0xhf5s8lw";
-	metadata = "ewogICJfZ2VuZXJhdGVkIjogIkdlbmVyYXRlZCBieSBTd2VldFRvb3RoLCBkbyBub3QgZWRpdCIsCiAgImRlc2NyaXB0aW9uIjogIkJsdWV0b290aCBiYXR0ZXJ5IGluZGljYXRvciIsCiAgImdldHRleHQtZG9tYWluIjogImJsdWV0b290aF9iYXR0ZXJ5X2luZGljYXRvciIsCiAgIm5hbWUiOiAiQmx1ZXRvb3RoIGJhdHRlcnkgaW5kaWNhdG9yIiwKICAic2V0dGluZ3Mtc2NoZW1hIjogIm9yZy5nbm9tZS5zaGVsbC5leHRlbnNpb25zLmJsdWV0b290aF9iYXR0ZXJ5X2luZGljYXRvciIsCiAgInNoZWxsLXZlcnNpb24iOiBbCiAgICAiNDUiLAogICAgIjQ2IiwKICAgICI0NyIsCiAgICAiNDgiLAogICAgIjQ5IiwKICAgICI1MCIsCiAgICAiNTEiCiAgXSwKICAidXJsIjogImh0dHBzOi8vZ2l0aHViLmNvbS9NaWNoYWxXL2dub21lLWJsdWV0b290aC1iYXR0ZXJ5LWluZGljYXRvciIsCiAgInV1aWQiOiAiYmx1ZXRvb3RoLWJhdHRlcnlAbWljaGFsdy5naXRodWIuY29tIiwKICAidmVyc2lvbiI6IDQ5Cn0=";
-}
+{
+	pkgs,
+	lib,
+	inputs,
+	...
+}: let
+	src = inputs.gnome-bluetooth-battery-indicator;
+	metadata = lib.importJSON "${src}/metadata.json";
+	metadata' =
+		metadata
+		// {
+			shell-version = lib.unique (metadata.shell-version ++ [(lib.versions.major pkgs.gnome-shell.version)]);
+		};
+	version = "unstable-${src.shortRev}";
+in
+	pkgs.gnomeExtensions.bluetooth-battery.overrideAttrs (_: {
+			inherit src version;
+			postPatch = ''
+        printf '%s\n' ${lib.escapeShellArg (builtins.toJSON metadata')} > metadata.json
+      '';
+		})
